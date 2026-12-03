@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#7254e6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://appsandgames.org/downloads/qr-code-generator/versions.json; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Create Wi-Fi, URL, text, email, phone, SMS, contact and location QR codes securely in your browser. No sign-up. Download as PNG or SVG.">
   <meta name="robots" content="index,follow">
@@ -28,6 +28,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://appsandgames.org/qr-code-generator/","description":"Free local Wi-Fi, URL, email, phone, SMS, contact, location and text QR generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","inLanguage":["en","hr","de","it","es","fr"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"},"publisher":{"@type":"Organization","name":"Apps & Games","url":"https://appsandgames.org/"}}</script>
   <script type="module" src="assets/js/app.mjs"></script>
   <script type="module" src="assets/js/pwa.mjs"></script>
+
 </head>
 <body>
   <div class="app-shell">
@@ -50,6 +51,7 @@
         </div>
         <label class="select-wrap"><span class="visually-hidden" data-i18n="themeLabel">Theme</span><span class="select-icon" aria-hidden="true">◐</span><select id="theme" aria-label="Theme"><option value="system" data-i18n="systemTheme">System</option><option value="light" data-i18n="lightTheme">Light</option><option value="dark" data-i18n="darkTheme">Dark</option></select></label>
         <button type="button" id="info-button" class="info-button" data-i18n="infoButton" aria-haspopup="dialog">Info</button>
+        <button type="button" id="donate-button" class="info-button donate-button" aria-haspopup="dialog" data-i18n-aria-label="navDonate" aria-label="Donate"><span aria-hidden="true">♡</span><span data-i18n="navDonate">Donate</span></button>
       </nav>
     </header>
 
@@ -155,7 +157,7 @@
           <div>
             <span class="step-label" data-i18n="infoAboutLabel">ABOUT THE APP</span>
             <h2 id="info-title" data-i18n="infoTitle">About QR Code Generator</h2>
-            <div class="info-version"><span data-i18n="infoVersionLabel">Version</span> <strong>1.3.1</strong> <span aria-hidden="true">·</span> Apps &amp; Games</div>
+            <div class="info-version"><span data-i18n="infoVersionLabel">Version</span> <strong>1.4.0</strong> <span aria-hidden="true">·</span> Apps &amp; Games</div>
           </div>
         </div>
         <button type="button" class="info-close" id="info-close" data-i18n-aria-label="infoClose" aria-label="Close">×</button>
@@ -182,19 +184,23 @@
         <h3 data-i18n="infoCompatibilityTitle">Offline and advertising</h3>
         <p data-i18n="infoCompatibilityBody">The QR engine is bundled locally. There are no ads or analytics on this page; the banner area is a placeholder only.</p>
       </section>
-      <section class="info-support" aria-labelledby="info-support-title">
-        <div class="info-support-heading"><span aria-hidden="true" class="info-heart">♡</span><h3 id="info-support-title" data-i18n="infoSupportTitle">Voluntary support</h3></div>
-        <p data-i18n="infoSupportText">This application is free. If you find it useful, you can voluntarily support further Apps &amp; Games development.</p>
-        <a class="info-support-link" href="https://appsandgames.org/#info" target="_blank" rel="noopener noreferrer" data-i18n="infoSupportLink">See donation options ↗</a>
-        <p class="info-support-note" data-i18n="infoSupportNote">Donations are optional. Current payment methods are maintained on the official Apps &amp; Games portal.</p>
-      </section>
+      <section class="info-section"><p data-i18n="agDonateVoluntary">All donations are voluntary. Our free apps and games remain free for everyone.</p><button type="button" id="info-donate" class="btn btn-outline" data-i18n="agDonateOptions">View donation options</button></section>
       <nav class="info-links" aria-label="Official links" data-i18n-aria-label="infoLinksLabel">
         <a href="https://appsandgames.org/" target="_blank" rel="noopener noreferrer" data-i18n="infoPortalLink">Apps &amp; Games portal ↗</a>
         <a href="https://appsandgames.org/privacy-policy.html" target="_blank" rel="noopener noreferrer" data-i18n="infoPolicyLink">Privacy Policy ↗</a>
       </nav>
-      <button type="button" id="info-done" class="btn btn-primary info-done" data-i18n="infoClose">Close</button>
+      <p class="ag-license-link"><a id="ag-third-party-licenses" href="./licenses/THIRD_PARTY_NOTICES.md" download><span class="ag-license-label ag-license-en">Third-party licenses</span><span class="ag-license-label ag-license-hr">Licence trećih strana</span><span class="ag-license-label ag-license-de">Drittanbieter-Lizenzen</span><span class="ag-license-label ag-license-it">Licenze di terze parti</span><span class="ag-license-label ag-license-es">Licencias de terceros</span><span class="ag-license-label ag-license-fr">Licences de tiers</span></a></p><button type="button" id="info-done" class="btn btn-primary info-done" data-i18n="infoClose">Close</button>
     </dialog>
-    <footer class="footer"><span>© 2026 <a href="https://appsandgames.org/" rel="noopener noreferrer">Apps & Games</a> · QR Code Generator v1.3.1</span><span data-i18n="footerPrivate">Made for simple, private sharing.</span></footer>
+    <dialog id="donate-dialog" class="info-dialog donate-dialog" aria-labelledby="donate-title" aria-describedby="donate-intro">
+      <div class="info-top"><div class="info-heading"><span class="info-heart" aria-hidden="true">♡</span><h2 id="donate-title" data-i18n="agDonateTitle">Support Apps &amp; Games</h2></div><button type="button" id="donate-close" class="info-close" data-i18n-aria-label="infoClose" aria-label="Close">×</button></div>
+      <p id="donate-intro" class="info-lead" data-i18n="agDonateIntro">Enjoy our free apps and games? Your voluntary support helps us improve existing applications and create new ones.</p>
+      <section class="info-support donate-message"><h3 data-i18n="agDonateHumanTitle">Together, we can make a difference</h3><p data-i18n="agDonateHumanText">A portion of the donations we receive will be forwarded to various charitable organizations, with the largest share of these charitable contributions going to institutions caring for children without adequate parental care.</p><p data-i18n="agDonateImpactLine">Your support can make a difference beyond technology. ❤️</p></section>
+      <a class="info-support-link donate-link" href="https://appsandgames.org/#info" target="_blank" rel="noopener noreferrer" data-i18n="agDonateOptions">View donation options</a>
+      <p id="donate-feedback" class="geo-feedback" role="status" aria-live="polite"></p>
+      <p class="info-lead" data-i18n="agDonateVoluntary">All donations are voluntary. Our free apps and games remain free for everyone.</p><p class="info-lead" data-i18n="agDonateThanks">Thank you for your support! ❤️</p>
+      <button type="button" id="donate-done" class="btn btn-primary info-done" data-i18n="infoClose">Close</button>
+    </dialog>
+    <footer class="footer"><span>© 2026 <a href="https://appsandgames.org/" rel="noopener noreferrer">Apps & Games</a> · QR Code Generator v1.4.0</span><span data-i18n="footerPrivate">Made for simple, private sharing.</span></footer>
   </div>
 </body>
 </html>

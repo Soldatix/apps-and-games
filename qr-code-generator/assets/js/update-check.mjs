@@ -6,9 +6,18 @@ export async function checkPwaUpdate(registration, { online = true, controlled =
   if (!online) return 'offline';
   if (!registration || typeof registration.update !== 'function') return 'unsupported';
 
-  let checked;
-  try { checked = await registration.update(); }
-  catch { return 'failed'; }
+  // One deadline covers both registration.update() and any installation wait.
+  const deadline = Date.now() + timeoutMs;
+  let checked, updateTimer;
+  const expired = Symbol('update deadline');
+  try {
+    checked = await Promise.race([
+      Promise.resolve().then(() => registration.update()),
+      new Promise(resolve => { updateTimer = setTimeout(() => resolve(expired), timeoutMs); })
+    ]);
+  } catch { return 'failed'; }
+  finally { clearTimeout(updateTimer); }
+  if (checked === expired || Date.now() >= deadline) return 'pending';
 
   const current = checked || registration;
   if (current.waiting && controlled) return 'available';
@@ -32,7 +41,7 @@ export async function checkPwaUpdate(registration, { online = true, controlled =
         else if (installing.state === 'redundant') finish('failed');
       };
       installing.addEventListener?.('statechange', onStateChange);
-      timer = setTimeout(() => finish('pending'), timeoutMs);
+      timer = setTimeout(() => finish('pending'), Math.max(0, deadline - Date.now()));
       onStateChange();
     });
     if (outcome !== 'done') return outcome;

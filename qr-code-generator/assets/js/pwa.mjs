@@ -1,11 +1,93 @@
-/* Apps & Games — QR Code Generator PWA v1.3.1.
+/* Apps & Games — QR Code Generator PWA v1.4.0.
  * Additive layer: never reads generator form fields, QR contents, network credentials
  * or contacts. Persists no user data. Only reads the current UI language. */
 import { checkPwaUpdate } from './update-check.mjs';
+import { checkWebRegistry } from './version-registry.mjs';
 const ROOT_PATH = new URL('../../', import.meta.url).pathname;
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.4.0';
+const REGISTRY_CONFIG = Object.freeze({slug:'qr-code-generator',currentVersion:APP_VERSION,pageUrl:'https://appsandgames.org/qr-code-generator/'});
+const REGISTRY_WORDS = Object.freeze({
+  "en": {
+    "published": "Last published web version",
+    "checking": "Checking public version…",
+    "current": "The published web version matches this build.",
+    "older": "The published web version is older than this build.",
+    "newer": "A newer web release is listed.",
+    "unpublished": "No published web release is listed.",
+    "offline": "Public version check unavailable offline.",
+    "failed": "Could not check the public version.",
+    "timeout": "Public version check timed out.",
+    "link": "Open official web app",
+    "swCurrent": "No service worker update is ready."
+  },
+  "hr": {
+    "published": "Posljednja objavljena web-verzija",
+    "checking": "Provjeravam javnu verziju…",
+    "current": "Objavljena web-verzija odgovara ovom buildu.",
+    "older": "Objavljena web-verzija starija je od ove verzije.",
+    "newer": "Evidentirana je novija web-verzija.",
+    "unpublished": "Nema evidentirane objavljene web-verzije.",
+    "offline": "Javna verzija nije dostupna bez interneta.",
+    "failed": "Nije moguće provjeriti javnu verziju.",
+    "timeout": "Isteklo je vrijeme provjere javne verzije.",
+    "link": "Otvori službenu web-aplikaciju",
+    "swCurrent": "Nema spremnog ažuriranja servisnog radnika."
+  },
+  "de": {
+    "published": "Zuletzt veröffentlichte Web-Version",
+    "checking": "Öffentliche Version wird geprüft…",
+    "current": "Die veröffentlichte Web-Version entspricht diesem Build.",
+    "older": "Die veröffentlichte Web-Version ist älter als dieser Build.",
+    "newer": "Eine neuere Web-Version ist verzeichnet.",
+    "unpublished": "Keine veröffentlichte Web-Version verzeichnet.",
+    "offline": "Öffentliche Versionsprüfung offline nicht verfügbar.",
+    "failed": "Die öffentliche Version konnte nicht geprüft werden.",
+    "timeout": "Zeitüberschreitung bei der öffentlichen Versionsprüfung.",
+    "link": "Offizielle Web-App öffnen",
+    "swCurrent": "Kein Service-Worker-Update ist bereit."
+  },
+  "it": {
+    "published": "Ultima versione web pubblicata",
+    "checking": "Verifica della versione pubblica…",
+    "current": "La versione web pubblicata corrisponde a questa build.",
+    "older": "La versione web pubblicata è precedente a questa build.",
+    "newer": "È indicata una versione web più recente.",
+    "unpublished": "Nessuna versione web pubblicata indicata.",
+    "offline": "Verifica della versione pubblica non disponibile offline.",
+    "failed": "Impossibile verificare la versione pubblica.",
+    "timeout": "Tempo scaduto durante la verifica della versione pubblica.",
+    "link": "Apri l’app web ufficiale",
+    "swCurrent": "Nessun aggiornamento del service worker pronto."
+  },
+  "es": {
+    "published": "Última versión web publicada",
+    "checking": "Comprobando la versión pública…",
+    "current": "La versión web publicada coincide con esta compilación.",
+    "older": "La versión web publicada es anterior a esta compilación.",
+    "newer": "Hay una versión web más reciente registrada.",
+    "unpublished": "No consta una versión web publicada.",
+    "offline": "La comprobación de versión pública no está disponible sin conexión.",
+    "failed": "No se pudo comprobar la versión pública.",
+    "timeout": "Se agotó el tiempo de comprobación de la versión pública.",
+    "link": "Abrir la aplicación web oficial",
+    "swCurrent": "No hay una actualización del service worker lista."
+  },
+  "fr": {
+    "published": "Dernière version web publiée",
+    "checking": "Vérification de la version publique…",
+    "current": "La version web publiée correspond à cette version.",
+    "older": "La version web publiée est antérieure à cette version.",
+    "newer": "Une version web plus récente est répertoriée.",
+    "unpublished": "Aucune version web publiée n’est répertoriée.",
+    "offline": "Vérification de la version publique indisponible hors ligne.",
+    "failed": "Impossible de vérifier la version publique.",
+    "timeout": "Délai de vérification de la version publique dépassé.",
+    "link": "Ouvrir l’application web officielle",
+    "swCurrent": "Aucune mise à jour du service worker n’est prête."
+  }
+});
 const FILE_WORDS = Object.freeze({"en":["File name (optional)","Automatic unique filename","Leave blank for a unique filename. Avoid private details.","Offline content ready."],"hr":["Naziv datoteke (neobavezno)","Automatski jedinstveni naziv","Ostavi prazno za automatski naziv. Ne upisuj osobne podatke.","Spremno za rad bez interneta."],"de":["Dateiname (optional)","Automatischer eindeutiger Name","Leer lassen für einen eindeutigen Namen. Keine privaten Angaben.","Offline-Inhalte sind bereit."],"it":["Nome file (facoltativo)","Nome univoco automatico","Lascia vuoto per un nome univoco. Evita dati personali.","Contenuti offline pronti."],"es":["Nombre de archivo (opcional)","Nombre único automático","Déjalo vacío para un nombre único. Evita datos personales.","Contenido sin conexión listo."],"fr":["Nom du fichier (facultatif)","Nom unique automatique","Laisser vide pour un nom unique. Éviter les données privées.","Contenu hors ligne prêt."]});
-const UPDATE_WORDS = Object.freeze({"en":{"heading":"Application updates","version":"Current version","check":"Check for updates","checking":"Checking for updates…","current":"The application is up to date.","available":"A new version is ready. Select “Update app” to apply it.","offline":"You are offline. Connect to the internet to check for updates.","failed":"The update check failed. Please try again online.","unsupported":"Update checks are not available in this browser.","pending":"An update is still installing. Try checking again shortly."},"hr":{"heading":"Ažuriranja aplikacije","version":"Trenutačna verzija","check":"Provjeri ažuriranja","checking":"Provjeravam ažuriranja…","current":"Aplikacija je ažurna.","available":"Dostupna je nova verzija. Odaberi „Ažuriraj aplikaciju” za instalaciju.","offline":"Nema internetske veze. Poveži se na internet za provjeru ažuriranja.","failed":"Provjera ažuriranja nije uspjela. Pokušaj ponovno uz internet.","unsupported":"Provjera ažuriranja nije dostupna u ovom pregledniku.","pending":"Ažuriranje se još priprema. Pokušaj ponovno malo kasnije."},"de":{"heading":"App-Updates","version":"Aktuelle Version","check":"Nach Updates suchen","checking":"Updates werden geprüft…","current":"Die App ist aktuell.","available":"Eine neue Version ist bereit. Wähle „App aktualisieren“, um sie zu installieren.","offline":"Offline. Verbinde dich mit dem Internet, um Updates zu prüfen.","failed":"Die Updateprüfung ist fehlgeschlagen. Versuche es online erneut.","unsupported":"Die Updateprüfung wird in diesem Browser nicht unterstützt.","pending":"Ein Update wird noch installiert. Bitte versuche es später erneut."},"it":{"heading":"Aggiornamenti dell’app","version":"Versione attuale","check":"Controlla aggiornamenti","checking":"Controllo aggiornamenti…","current":"L’app è aggiornata.","available":"Una nuova versione è pronta. Seleziona “Aggiorna app” per applicarla.","offline":"Sei offline. Connettiti a Internet per cercare aggiornamenti.","failed":"Impossibile controllare gli aggiornamenti. Riprova online.","unsupported":"Controllo degli aggiornamenti non disponibile in questo browser.","pending":"Un aggiornamento è ancora in preparazione. Riprova tra poco."},"es":{"heading":"Actualizaciones de la aplicación","version":"Versión actual","check":"Buscar actualizaciones","checking":"Buscando actualizaciones…","current":"La aplicación está actualizada.","available":"Hay una nueva versión lista. Selecciona «Actualizar aplicación» para instalarla.","offline":"Sin conexión. Conéctate a Internet para buscar actualizaciones.","failed":"No se pudieron buscar actualizaciones. Vuelve a intentarlo en línea.","unsupported":"La búsqueda de actualizaciones no está disponible en este navegador.","pending":"Se está preparando una actualización. Inténtalo de nuevo en breve."},"fr":{"heading":"Mises à jour de l’application","version":"Version actuelle","check":"Rechercher les mises à jour","checking":"Recherche des mises à jour…","current":"L’application est à jour.","available":"Une nouvelle version est prête. Choisissez « Mettre à jour » pour l’installer.","offline":"Vous êtes hors ligne. Connectez-vous à Internet pour rechercher les mises à jour.","failed":"Échec de la recherche des mises à jour. Réessayez en ligne.","unsupported":"La recherche de mises à jour n’est pas disponible dans ce navigateur.","pending":"Une mise à jour est en cours de préparation. Réessayez dans un instant."}});
+const UPDATE_WORDS = Object.freeze({"en":{"heading":"Application updates","version":"Current version","check":"Check for updates","checking":"Checking for updates…","current":"The application is up to date.","available":"A new version is ready. Select “Update app” to apply it.","offline":"You are offline. Connect to the internet to check for updates.","failed":"The update check failed. Please try again online.","unsupported":"Update checks are not available in this browser.","pending":"The update check has not finished. Try again shortly."},"hr":{"heading":"Ažuriranja aplikacije","version":"Trenutačna verzija","check":"Provjeri ažuriranja","checking":"Provjeravam ažuriranja…","current":"Aplikacija je ažurna.","available":"Dostupna je nova verzija. Odaberi „Ažuriraj aplikaciju” za instalaciju.","offline":"Nema internetske veze. Poveži se na internet za provjeru ažuriranja.","failed":"Provjera ažuriranja nije uspjela. Pokušaj ponovno uz internet.","unsupported":"Provjera ažuriranja nije dostupna u ovom pregledniku.","pending":"Provjera ažuriranja još nije završena. Pokušaj ponovno malo kasnije."},"de":{"heading":"App-Updates","version":"Aktuelle Version","check":"Nach Updates suchen","checking":"Updates werden geprüft…","current":"Die App ist aktuell.","available":"Eine neue Version ist bereit. Wähle „App aktualisieren“, um sie zu installieren.","offline":"Offline. Verbinde dich mit dem Internet, um Updates zu prüfen.","failed":"Die Updateprüfung ist fehlgeschlagen. Versuche es online erneut.","unsupported":"Die Updateprüfung wird in diesem Browser nicht unterstützt.","pending":"Die Updateprüfung ist noch nicht abgeschlossen. Versuche es später erneut."},"it":{"heading":"Aggiornamenti dell’app","version":"Versione attuale","check":"Controlla aggiornamenti","checking":"Controllo aggiornamenti…","current":"L’app è aggiornata.","available":"Una nuova versione è pronta. Seleziona “Aggiorna app” per applicarla.","offline":"Sei offline. Connettiti a Internet per cercare aggiornamenti.","failed":"Impossibile controllare gli aggiornamenti. Riprova online.","unsupported":"Controllo degli aggiornamenti non disponibile in questo browser.","pending":"La verifica degli aggiornamenti non è ancora terminata. Riprova tra poco."},"es":{"heading":"Actualizaciones de la aplicación","version":"Versión actual","check":"Buscar actualizaciones","checking":"Buscando actualizaciones…","current":"La aplicación está actualizada.","available":"Hay una nueva versión lista. Selecciona «Actualizar aplicación» para instalarla.","offline":"Sin conexión. Conéctate a Internet para buscar actualizaciones.","failed":"No se pudieron buscar actualizaciones. Vuelve a intentarlo en línea.","unsupported":"La búsqueda de actualizaciones no está disponible en este navegador.","pending":"La comprobación de actualizaciones aún no ha terminado. Inténtalo de nuevo en breve."},"fr":{"heading":"Mises à jour de l’application","version":"Version actuelle","check":"Rechercher les mises à jour","checking":"Recherche des mises à jour…","current":"L’application est à jour.","available":"Une nouvelle version est prête. Choisissez « Mettre à jour » pour l’installer.","offline":"Vous êtes hors ligne. Connectez-vous à Internet pour rechercher les mises à jour.","failed":"Échec de la recherche des mises à jour. Réessayez en ligne.","unsupported":"La recherche de mises à jour n’est pas disponible dans ce navigateur.","pending":"La recherche des mises à jour n’est pas terminée. Réessayez dans un instant."}});
 const WORDS = Object.freeze({
   en: {
     open:'Install', title:'Install QR Code Generator', intro:'Add this private QR tool to your device. After the first successful visit, the generator works offline.',
@@ -20,7 +102,7 @@ const WORDS = Object.freeze({
     update:'A new version is ready. Save any QR image you need before reloading; form content is not saved.',
     reload:'Update app', offline:'Offline mode. The QR tools remain available if the initial app installation completed.',
     offlineUnready:'You are offline. Open the app online once to finish offline setup.',
-    info:'PWA v1.3.1: install from a compatible browser and use locally cached app files offline after initial loading. Clipboard, print, GPS and installing depend on browser permissions and platform support.'
+    info:'PWA v1.4.0: install from a compatible browser and use locally cached app files offline after initial loading. Clipboard, print, GPS and installing depend on browser permissions and platform support.'
   },
   hr: {
     open:'Instaliraj', title:'Instaliraj QR Code Generator', intro:'Dodaj privatni QR alat na svoj uređaj. Nakon prvog uspješnog posjeta generator radi i bez interneta.',
@@ -35,7 +117,7 @@ const WORDS = Object.freeze({
     update:'Dostupna je nova verzija. Prije osvježavanja spremi potrebne QR slike; unos u obrasce se ne sprema.',
     reload:'Ažuriraj aplikaciju', offline:'Izvanmrežni način. QR alati dostupni su ako je početna instalacija dovršena.',
     offlineUnready:'Nema interneta. Otvori aplikaciju jednom uz internet kako bi dovršio izvanmrežnu pripremu.',
-    info:'PWA v1.3.1: instaliraj iz kompatibilnog preglednika i nakon prvog učitavanja koristi lokalno predmemorirane datoteke bez interneta. Međuspremnik, ispis, GPS i instalacija ovise o dopuštenjima preglednika i platformi.'
+    info:'PWA v1.4.0: instaliraj iz kompatibilnog preglednika i nakon prvog učitavanja koristi lokalno predmemorirane datoteke bez interneta. Međuspremnik, ispis, GPS i instalacija ovise o dopuštenjima preglednika i platformi.'
   },
   de: {
     open:'Installieren', title:'QR Code Generator installieren', intro:'Füge das private QR-Tool deinem Gerät hinzu. Nach dem ersten erfolgreichen Besuch funktioniert der Generator offline.',
@@ -50,7 +132,7 @@ const WORDS = Object.freeze({
     update:'Eine neue Version ist verfügbar. Speichere benötigte QR-Bilder vor dem Neuladen; Formulareingaben werden nicht gespeichert.',
     reload:'App aktualisieren', offline:'Offline-Modus. Die QR-Funktionen bleiben nach erfolgreicher Ersteinrichtung verfügbar.',
     offlineUnready:'Keine Internetverbindung. Öffne die App einmal online, um den Offline-Modus einzurichten.',
-    info:'PWA v1.3.1: über einen kompatiblen Browser installieren und nach dem ersten Laden mit lokal zwischengespeicherten Dateien offline nutzen. Zwischenablage, Druck, GPS und Installation hängen von Berechtigungen und Plattform ab.'
+    info:'PWA v1.4.0: über einen kompatiblen Browser installieren und nach dem ersten Laden mit lokal zwischengespeicherten Dateien offline nutzen. Zwischenablage, Druck, GPS und Installation hängen von Berechtigungen und Plattform ab.'
   },
   it: {
     open:'Installa', title:'Installa QR Code Generator', intro:'Aggiungi questo strumento QR privato al dispositivo. Dopo il primo accesso riuscito, il generatore funziona offline.',
@@ -65,7 +147,7 @@ const WORDS = Object.freeze({
     update:'È disponibile una nuova versione. Salva le immagini QR necessarie prima di ricaricare; i dati del modulo non vengono salvati.',
     reload:'Aggiorna app', offline:'Modalità offline. Le funzioni QR rimangono disponibili dopo la prima configurazione.',
     offlineUnready:'Sei offline. Apri l’app una volta online per completare la configurazione offline.',
-    info:'PWA v1.3.1: installabile da browser compatibili; dopo il primo caricamento, i file dell’app sono disponibili offline. Appunti, stampa, GPS e installazione dipendono da permessi e piattaforma.'
+    info:'PWA v1.4.0: installabile da browser compatibili; dopo il primo caricamento, i file dell’app sono disponibili offline. Appunti, stampa, GPS e installazione dipendono da permessi e piattaforma.'
   },
   es: {
     open:'Instalar', title:'Instalar QR Code Generator', intro:'Añade esta herramienta QR privada a tu dispositivo. Tras la primera visita correcta, el generador funciona sin conexión.',
@@ -80,7 +162,7 @@ const WORDS = Object.freeze({
     update:'Hay una nueva versión disponible. Guarda antes las imágenes QR necesarias; los datos del formulario no se guardan.',
     reload:'Actualizar app', offline:'Modo sin conexión. Las herramientas QR siguen disponibles tras la configuración inicial.',
     offlineUnready:'No hay conexión. Abre la aplicación una vez con Internet para preparar el modo sin conexión.',
-    info:'PWA v1.3.1: instálala desde un navegador compatible y usa los archivos almacenados localmente sin conexión después de la primera carga. Portapapeles, impresión, GPS e instalación dependen de los permisos y la plataforma.'
+    info:'PWA v1.4.0: instálala desde un navegador compatible y usa los archivos almacenados localmente sin conexión después de la primera carga. Portapapeles, impresión, GPS e instalación dependen de los permisos y la plataforma.'
   },
   fr: {
     open:'Installer', title:'Installer QR Code Generator', intro:'Ajoutez cet outil QR privé à votre appareil. Après une première visite réussie, le générateur fonctionne hors ligne.',
@@ -95,7 +177,7 @@ const WORDS = Object.freeze({
     update:'Une nouvelle version est disponible. Enregistrez vos images QR avant de recharger ; les champs du formulaire ne sont pas sauvegardés.',
     reload:'Mettre à jour', offline:'Mode hors ligne. Les fonctions QR restent disponibles après la configuration initiale.',
     offlineUnready:'Vous êtes hors ligne. Ouvrez l’application une fois avec Internet pour préparer le mode hors ligne.',
-    info:'PWA v1.3.1 : installation dans un navigateur compatible et utilisation hors ligne des fichiers en cache après le premier chargement. Presse-papiers, impression, GPS et installation dépendent des autorisations et de la plateforme.'
+    info:'PWA v1.4.0 : installation dans un navigateur compatible et utilisation hors ligne des fichiers en cache après le premier chargement. Presse-papiers, impression, GPS et installation dépendent des autorisations et de la plateforme.'
   }
 });
 
@@ -113,6 +195,8 @@ let statusOverride = '';
 let offlinePrepared = false;
 let checkResult = '';
 let checkBusy = false;
+let registryResult = '';
+let lastPublishedVersion = null;
 const alreadyInstalled = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
 const language = () => WORDS[document.documentElement.lang] ? document.documentElement.lang : 'en';
 const words = () => WORDS[language()];
@@ -182,7 +266,12 @@ if (header && document.querySelector('.header-tools')) {
   updateControls.append(checkButton, applyButton);
   const checkStatus = element('p','pwa-check-status'); checkStatus.id = 'pwa-check-status';
   checkStatus.setAttribute('role','status'); checkStatus.setAttribute('aria-live','polite');
-  manualUpdates.append(checkTitle,currentVersion,updateControls,checkStatus);
+  const publicVersion = element('p','pwa-current-version'); publicVersion.id='pwa-public-version'; publicVersion.hidden=true;
+  const registryStatus=element('p','pwa-check-status'); registryStatus.id='pwa-registry-status';
+  registryStatus.setAttribute('role','status'); registryStatus.setAttribute('aria-live','polite');
+  const registryLink=element('a','pwa-choice'); registryLink.id='pwa-registry-link'; registryLink.hidden=true;
+  registryLink.href=REGISTRY_CONFIG.pageUrl; registryLink.target='_blank'; registryLink.rel='noopener noreferrer';
+  manualUpdates.append(checkTitle,currentVersion,updateControls,checkStatus,publicVersion,registryStatus,registryLink);
   infoPwa.insertAdjacentElement('afterend',manualUpdates);
 
   const isShowing = () => !panel.hidden;
@@ -224,7 +313,14 @@ if (header && document.querySelector('.header-tools')) {
     currentVersion.textContent = uw.version + ': ' + APP_VERSION;
     checkButton.textContent = checkBusy ? uw.checking : uw.check;
     checkButton.disabled = checkBusy;
-    checkStatus.textContent = checkResult ? uw[checkResult] : '';
+    const rw=REGISTRY_WORDS[language()];
+    checkStatus.textContent = checkResult==='current' ? rw.swCurrent : (checkResult ? uw[checkResult] : '');
+    publicVersion.hidden = !lastPublishedVersion;
+    publicVersion.textContent = lastPublishedVersion ? rw.published+': '+lastPublishedVersion : '';
+    registryStatus.textContent = registryResult ? rw[registryResult] : '';
+    registryStatus.dataset.status=registryResult;
+    registryLink.hidden=registryResult!=='newer';
+    registryLink.textContent=rw.link;
     applyButton.textContent = w.reload;
     const [label,placeholder,hint,readyText] = FILE_WORDS[language()];
     document.getElementById('export-filename-label').textContent = label;
@@ -282,21 +378,29 @@ if (header && document.querySelector('.header-tools')) {
   }
   checkButton.addEventListener('click',async () => {
     if (checkBusy) return;
-    checkBusy = true; checkResult = 'checking'; sync();
+    checkBusy = true; checkResult = 'checking'; registryResult='checking'; sync();
     try {
-      checkResult = await checkPwaUpdate(registration, {
-        online: navigator.onLine, controlled: !!navigator.serviceWorker?.controller
-      });
+      // Render each independent result as soon as it arrives.
+      await Promise.all([
+        checkPwaUpdate(registration,{online:navigator.onLine,controlled:!!navigator.serviceWorker?.controller})
+          .catch(()=> 'failed').then(sw=>{checkResult=sw;sync();}),
+        checkWebRegistry({...REGISTRY_CONFIG,online:navigator.onLine}).catch(()=>({status:'failed'})).then(publicResult=>{
+          registryResult=publicResult.status;
+          if(publicResult.version)lastPublishedVersion=publicResult.version;
+          if(publicResult.status==='unpublished')lastPublishedVersion=null;
+          sync();
+        })
+      ]);
       showUpdateWhenWaiting();
-    } catch {checkResult = 'failed';}
-    finally {checkBusy = false;sync();}
+    } catch {checkResult='failed';registryResult='failed';}
+    finally {checkBusy=false;sync();}
   });
   async function checkOfflineFiles() {
     if (!('caches' in window)) return;
     try {
       const names = (await caches.keys()).filter(x => x.startsWith('ag-qr-code-generator-shell-'));
       const paths = ['','assets/css/styles.css','assets/css/pwa.css',
-        'assets/js/app.mjs','assets/js/export-filename.mjs','assets/js/update-check.mjs','assets/js/i18n.mjs','assets/js/payload.mjs',
+        'assets/js/app.mjs','assets/js/export-filename.mjs','assets/js/update-check.mjs','assets/js/version-registry.mjs','assets/js/i18n.mjs','assets/js/payload.mjs',
         'assets/js/renderer.mjs','assets/js/vendor/qr-engine.mjs','assets/js/pwa.mjs'];
       const base = new URL(ROOT_PATH, location.origin);
       offlinePrepared = false;

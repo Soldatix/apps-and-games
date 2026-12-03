@@ -27,3 +27,7 @@
 /docs/
 /wizardChessPortal.test.mjs
 /mobile-coverage/
+
+# QR Code Generator: keep development and QA files private.
+/qr-code-generator/tests/
+/qr-code-generator/PWA_README.md

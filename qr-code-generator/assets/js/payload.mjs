@@ -146,8 +146,10 @@ export function makeLocation({ latitude, longitude }) {
     const raw = normalText(value);
     if (!raw) throw new InputError('errorCoordinatesRequired');
     if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)) throw new InputError('errorCoordinatesInvalid');
-    const n = Number(raw);
-    if (!Number.isFinite(n) || Math.abs(n) > limit) throw new InputError('errorCoordinatesInvalid');
+    const [whole, fraction = ''] = raw.replace(/^[+-]/,'').split('.');
+    const integer = whole.replace(/^0+/,'') || '0';
+    const bound = String(limit);
+    if (integer.length > bound.length || (integer.length === bound.length && integer > bound) || (integer === bound && /[1-9]/.test(fraction))) throw new InputError('errorCoordinatesInvalid');
     // Serialize the checked lexical decimal, not Number#toString(): tiny
     // coordinates must never become exponential forms (e.g. 1e-7).
     let decimal = raw.replace(/^\+/, '');

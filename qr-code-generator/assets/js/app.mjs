@@ -4,6 +4,29 @@ import { toSvg, toCanvas, saveBlob } from './renderer.mjs';
 import { exportFileName } from './export-filename.mjs';
 import { translate as t, messages } from './i18n.mjs';
 
+/** Request the picker within the click activation, before asynchronous PNG encoding.
+ * Unsupported browsers retain the standard download. Cancellation never downloads.
+ */
+async function saveExport(makeBlob, filename, format, env = globalThis, download = saveBlob) {
+  let handle;
+  if (typeof env.showSaveFilePicker === 'function' && env.isSecureContext !== false) {
+    const type = format === 'png' ? 'image/png' : 'image/svg+xml';
+    try {
+      handle = await env.showSaveFilePicker({suggestedName:filename, types:[{accept:{[type]:['.'+format]}}]});
+    } catch (error) {
+      if (error?.name === 'AbortError') return 'statusSaveCancelled';
+      if (error?.name !== 'SecurityError' && error?.name !== 'NotSupportedError') throw error;
+    }
+  }
+  const blob = await makeBlob();
+  if (!blob) throw new Error('Export encoding failed');
+  if (!handle) { download(blob,filename); return 'statusDownloaded'; }
+  const stream = await handle.createWritable();
+  try { await stream.write(blob); await stream.close(); }
+  catch (error) { try { await stream.abort(); } catch {} throw error; }
+  return 'statusSaved';
+}
+
 const $ = id => document.getElementById(id);
 const controls = ['download-png', 'download-svg', 'print', 'copy-qr'];
 const types = ['wifi', 'url', 'text', 'email', 'phone', 'vcard', 'sms', 'location'];
@@ -12,6 +35,9 @@ let lang = 'en';
 let activeType = 'wifi';
 let qr = null;
 let statusKey = '';
+const NEW_TEXT = {"en":{"statusSaved":"File saved.","statusSaveCancelled":"Save cancelled.","statusSaveFailed":"Could not save the file.","donateOffline":"Connect to the internet to view donation options."},"hr":{"statusSaved":"Datoteka spremljena.","statusSaveCancelled":"Spremanje otkazano.","statusSaveFailed":"Datoteku nije moguće spremiti.","donateOffline":"Povežite se s internetom za prikaz mogućnosti doniranja."},"de":{"statusSaved":"Datei gespeichert.","statusSaveCancelled":"Speichern abgebrochen.","statusSaveFailed":"Datei konnte nicht gespeichert werden.","donateOffline":"Verbinden Sie sich mit dem Internet, um die Spendenmöglichkeiten anzuzeigen."},"it":{"statusSaved":"File salvato.","statusSaveCancelled":"Salvataggio annullato.","statusSaveFailed":"Impossibile salvare il file.","donateOffline":"Connettiti a Internet per visualizzare le opzioni di donazione."},"es":{"statusSaved":"Archivo guardado.","statusSaveCancelled":"Guardado cancelado.","statusSaveFailed":"No se pudo guardar el archivo.","donateOffline":"Conéctate a Internet para ver las opciones de donación."},"fr":{"statusSaved":"Fichier enregistré.","statusSaveCancelled":"Enregistrement annulé.","statusSaveFailed":"Impossible d’enregistrer le fichier.","donateOffline":"Connectez-vous à Internet pour voir les options de don."}};
+const localText = key => NEW_TEXT[lang]?.[key] || t(lang,key);
+let donationOffline = false;
 let geoRequestId = 0;
 let geoAccuracy = null;
 let geoStatusKey = '';
@@ -26,7 +52,12 @@ function saveSetting(key, value) {
 }
 function setStatus(key) {
   statusKey = key;
-  $('action-status').textContent = key ? t(lang, key) : '';
+  const status = $('action-status');
+  status.textContent = key ? localText(key) : '';
+  const visible = ['statusSaved','statusSaveCancelled','statusSaveFailed','statusDownloaded'].includes(key);
+  status.classList.toggle('visually-hidden', !visible);
+  status.classList.toggle('export-status', visible);
+  status.dataset.status = key === 'statusSaveFailed' ? 'error' : '';
 }
 function setGeoStatus(key, extra = '') {
   geoStatusKey = key;
@@ -39,10 +70,22 @@ function setCopyStatus(key) {
   $('copy-feedback').textContent = key ? t(lang,key) : '';
   $('copy-feedback').dataset.status = key === 'copyUnsupported' || key === 'copyFailed' ? 'error' : '';
 }
+function checkCoordinate(raw, limit) {
+  const value = String(raw).trim();
+  if (!value) throw new InputError('errorCoordinatesRequired');
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) throw new InputError('errorCoordinatesInvalid');
+  const [whole, fraction = ''] = value.replace(/^[+-]/,'').split('.');
+  const integer = whole.replace(/^0+/,'') || '0';
+  const bound = String(limit);
+  if (integer.length > bound.length || (integer.length === bound.length && integer > bound) || (integer === bound && /[1-9]/.test(fraction))) throw new InputError('errorCoordinatesInvalid');
+}
+function checkedLocation(coords) { checkCoordinate(coords.latitude,90); checkCoordinate(coords.longitude,180); return makeLocation(coords); }
 function updateMapLink() {
   const link = $('open-map');
   try {
-    link.href = makeMapUrl({latitude:$('location-lat').value,longitude:$('location-lon').value});
+    const coords = {latitude:$('location-lat').value,longitude:$('location-lon').value};
+    checkedLocation(coords);
+    link.href = makeMapUrl(coords);
     link.hidden = false;
   } catch {
     link.removeAttribute('href');link.hidden = true;
@@ -112,6 +155,7 @@ function setLanguage(value) {
   document.querySelectorAll('[data-i18n-aria-label]').forEach(el => { el.setAttribute('aria-label', t(lang,el.dataset.i18nAriaLabel)); });
   $('language').setAttribute('aria-label', t(lang,'languageLabel'));
   $('theme').setAttribute('aria-label', t(lang,'themeLabel'));
+  document.querySelector('#info-dialog [data-i18n="infoPolicyLink"]').href='https://appsandgames.org/privacy-policy.html';
   document.title = `${t(lang,'createTitle')} | Apps & Games`;
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = t(lang,'heroSub');
@@ -125,6 +169,7 @@ function setLanguage(value) {
   } else addEmptyPreview();
   if (!$('input-error').hidden && $('input-error').dataset.errorKey) showError($('input-error').dataset.errorKey);
   if (statusKey) setStatus(statusKey);
+  if (donationOffline && $('donate-feedback')) $('donate-feedback').textContent = localText('donateOffline');
   if (geoStatusKey) setGeoStatus(geoStatusKey,String(geoAccuracy ?? ''));
   if (copyStatusKey) setCopyStatus(copyStatusKey);
 }
@@ -171,7 +216,7 @@ function buildPayload() {
   if (activeType === 'phone') return makePhone($('phone-number').value);
   if (activeType === 'vcard') return makeVcard(Object.fromEntries(['given','family','org','title','phone','email','website','street','city','postal','country'].map(key=>[key,$(`contact-${key}`).value])));
   if (activeType === 'sms') return makeSms({phone:$('sms-number').value,body:$('sms-body').value});
-  if (activeType === 'location') return makeLocation({latitude:$('location-lat').value,longitude:$('location-lon').value});
+  if (activeType === 'location') return checkedLocation({latitude:$('location-lat').value,longitude:$('location-lon').value});
   throw new InputError('errorQRCode');
 }
 function summaryFor(type, payload) {
@@ -196,7 +241,7 @@ function focusError(errCode) {
     errorCoordinatesRequired:'location-lat',errorCoordinatesInvalid:'location-lat',
   };
   if (errCode === 'errorCoordinatesInvalid' || errCode === 'errorCoordinatesRequired') {
-    try { makeLocation({latitude:$('location-lat').value, longitude:'0'}); }
+    try { checkedLocation({latitude:$('location-lat').value, longitude:'0'}); }
     catch { $('location-lat').focus(); return; }
     $('location-lon').focus(); return;
   }
@@ -271,6 +316,39 @@ function setup() {
   $('info-button').addEventListener('click',()=>{$('info-dialog').showModal();});
   $('info-close').addEventListener('click',()=>$('info-dialog').close());
   $('info-done').addEventListener('click',()=>$('info-dialog').close());
+  let fromInfo = false;
+  const donate = $('donate-dialog');
+  const donateLink = donate?.querySelector('.donate-link');
+  if (donateLink) {
+    donateLink.href = 'https://appsandgames.org/#info';
+    if (!$('donate-feedback')) {
+      const feedback = document.createElement('p');
+      feedback.id = 'donate-feedback'; feedback.className = 'geo-feedback';
+      feedback.setAttribute('role','status'); feedback.setAttribute('aria-live','polite');
+      donateLink.after(feedback);
+    }
+  }
+  function openDonate(info = false) {
+    if (!donate) return;
+    fromInfo = info;
+    donationOffline = false;
+    if ($('donate-feedback')) $('donate-feedback').textContent = '';
+    if (info) $('info-dialog').close();
+    donate.showModal();
+  }
+  $('donate-button')?.addEventListener('click',()=>openDonate());
+  $('info-donate')?.addEventListener('click',()=>openDonate(true));
+  $('donate-close')?.addEventListener('click',()=>donate.close());
+  $('donate-done')?.addEventListener('click',()=>donate.close());
+  donate?.addEventListener('close',()=>{
+    if (fromInfo) { fromInfo = false; $('info-dialog').showModal(); $('info-donate')?.focus(); }
+  });
+  donateLink?.addEventListener('click',event=>{
+    if (!navigator.onLine) {
+      event.preventDefault(); donationOffline = true;
+      if ($('donate-feedback')) $('donate-feedback').textContent = localText('donateOffline');
+    } else { donationOffline = false; if ($('donate-feedback')) $('donate-feedback').textContent = ''; }
+  });
   $('theme').addEventListener('change',e => setTheme(e.target.value));
   document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click',() => activateType(tab.dataset.type)));
   const tablist = document.querySelector('[role="tablist"]');
@@ -307,21 +385,25 @@ function setup() {
   $('location-lon').addEventListener('input',manualLocationEdit);
   $('generator-form').addEventListener('submit',handleGenerate);
   $('reset').addEventListener('click',resetAll);
-  $('download-svg').addEventListener('click',() => {
-    if (!qr) return;
-    saveBlob(new Blob([toSvg(qr)],{type:'image/svg+xml;charset=utf-8'}),exportFileName($('export-filename').value,activeType,'svg'));
-    setStatus('statusDownloaded');
-  });
-  $('download-png').addEventListener('click',() => {
-    if (!qr) return;
+  let exportBusy = false;
+  async function exportQr(format) {
+    if (!qr || exportBusy) return;
+    const snapshot = qr;
+    const name = exportFileName($('export-filename').value,activeType,format);
+    exportBusy = true;
     try {
-      const fileName = exportFileName($('export-filename').value,activeType,'png');
-      toCanvas(qr).toBlob(blob => {
-        if (blob) {saveBlob(blob,fileName);setStatus('statusDownloaded');}
-        else { $('input-error').dataset.errorKey = 'errorPng';showError('errorPng'); }
-      },'image/png');
-    } catch { $('input-error').dataset.errorKey = 'errorPng';showError('errorPng'); }
-  });
+      const result = await saveExport(() => format === 'svg'
+        ? new Blob([toSvg(snapshot)],{type:'image/svg+xml;charset=utf-8'})
+        : new Promise((resolve,reject) => {
+          try { toCanvas(snapshot).toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG')), 'image/png'); }
+          catch (error) { reject(error); }
+        }), name, format);
+      setStatus(result);
+    } catch { setStatus('statusSaveFailed'); }
+    finally { exportBusy = false; }
+  }
+  $('download-svg').addEventListener('click',() => exportQr('svg'));
+  $('download-png').addEventListener('click',() => exportQr('png'));
   $('copy-qr').addEventListener('click',async () => {
     if (!qr) return;
     if (!window.isSecureContext || !navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
