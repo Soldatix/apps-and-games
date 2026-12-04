@@ -1,0 +1,6 @@
+Template Studio - Apps & Games v1.0.7 local preview
+Application code and simple geometric icons/flags created for this project. No third-party runtime dependencies, web fonts, SDKs, or bundled browser/runtime. System fonts are used by the browser. No open-source license is assigned to the application by this package; publisher decides public licensing. Development/testing tools are not redistributed.
+
+--- Français ---
+Template Studio - Apps & Games v1.0.7, aperçu local
+Le code de l’application et les icônes et drapeaux géométriques simples ont été créés pour ce projet. Aucune dépendance tierce à l’exécution, police web, SDK, ni navigateur ou environnement d’exécution inclus. Le navigateur utilise les polices du système. Ce paquet n’attribue aucune licence open source à l’application ; l’éditeur décide des conditions de licence pour la distribution publique. Les outils de développement et de test ne sont pas redistribués.
