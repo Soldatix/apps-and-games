@@ -14,7 +14,7 @@
 
     <!-- Google Analytics 4 -->
     <link rel="stylesheet" href="privacy-choice.css">
-    <script defer src="privacy-choice.js"></script>
+    <script defer src="privacy-choice.js?v=phase156-consent"></script>
 </head>
 
 <body>
@@ -38,6 +38,7 @@
         <span class="section-label">PRIVACY</span>
         <h1>Privacy Policy</h1>
         <p>Last updated: November 25, 2026</p>
+        <p><a href="/privacy-policy-fr" hreflang="fr" lang="fr">Version française</a></p>
 
         <h2>1. Introduction</h2>
         <p>Apps & Games is a website providing free online apps and browser-based games.</p>
@@ -86,11 +87,12 @@
         </p>
 
         <h3>4.1 Adsterra Banner Advertising</h3>
-        <p>On the Apps &amp; Games home page, optional banner advertisements
+        <p>On the Apps &amp; Games website and participating app and game subdomains, optional banner advertisements
         may be supplied by Adsterra (Ad Market Limited / ADMEDIA LLC FZ).
         Adsterra code is not requested until a visitor has explicitly allowed
         advertising through the website's shared privacy choices.
         Choosing not to allow advertisements does not restrict access to our apps or games.</p>
+        <p>Advertising is temporarily paused on the updated Mobile Coverage page; older or cached versions may still load ads. On the main portal, new optional advertising and analytics loads require matching local and shared choices. If they differ, confirm your choices again. The updated Mobile Coverage privacy control opens settings on the main portal; no choice is saved on Coverage itself. Complete your choice on the portal, where optional services remain off during this settings visit.</p>
         <p>When you allow Adsterra ads, Adsterra and participating advertising and measurement
         partners may receive technical data (including IP address, approximate location,
         browser/device information, page URL and ad interactions) and may use
@@ -111,7 +113,8 @@
         the same choices without another pop-up.
         Use the <strong>Privacy choices</strong> control on supported pages at any
         time to reject or withdraw consent.
-        Withdrawing advertising consent reloads the page and prevents subsequent Adsterra script loads.
+        When withdrawal is successfully saved, the page reloads and subsequent Adsterra script loads should be blocked on participating pages that honor the updated choice.
+        If your browser prevents saving the change, the privacy control may report an error. A failed save is not confirmation that other pages or previously cached versions have received the withdrawal.
         Previously stored third-party identifiers may require removal using your
         browser's privacy or site-data controls. The final provider partner list and
         detailed retention practices are determined by Adsterra and its partners.</p>
@@ -142,7 +145,7 @@
             A Google AdMob European regulations consent message for Date Lotto Generator
             Android is currently saved as a <strong>draft</strong>; it has not been
             published or shown by the released Android app. Planned Android advertising
-            and consent controls are described in Section 12.2.2.
+            and consent controls are described in Section 12.3.
         </p>
 
         <h2>6. Cookies and Similar Technologies</h2>
@@ -160,7 +163,7 @@
         <ul>
             <li>Google Analytics;</li>
             <li>Google AdSense (inactive pending review);</li>
-            <li>Adsterra (optional homepage banners, only after advertising consent);</li>
+            <li>Adsterra (optional banners on participating pages, subject to advertising consent);</li>
             <li>nPerf (optional Internet Speed Test, loaded only when the visitor requests it);</li>
             <li>PayPal;</li>
             <li>Stripe;</li>
@@ -170,12 +173,16 @@
             When you open a third-party website or service, that provider may process your information according to its own privacy policy and terms.
         </p>
         <p>
-            On our <a href="/speed-test/">Internet Speed Test</a> page, the nPerf script is not requested on initial page load.
-            Only after you select <strong>Load nPerf Speed Test</strong>, your browser contacts nPerf to provide the test.
+            On our <a href="/speed-test/">Internet Speed Test</a> landing page, the nPerf script is not requested on initial page load.
+            When you select <strong>Load nPerf Speed Test</strong> or open the test page directly, your browser contacts nPerf to provide the test.
             Under <a href="https://www.nperf.com/en/privacy-policy" target="_blank" rel="noopener noreferrer">nPerf's privacy policy</a>,
             nPerf may process your IP address, browser and network technical information, and speed-test results.
             This optional test is separate from our Google Analytics and advertising privacy choices.
         </p>
+
+        <p id="mobile-coverage-privacy">When you open our <a href="https://mobile-coverage.appsandgames.org/">Mobile Coverage</a> page, your browser requests the nPerf map integration as part of loading that page. nPerf may receive your IP address and technical browser and connection information in order to provide its service. The map is provided by nPerf; its processing is described in the <a href="https://www.nperf.com/en/privacy-policy" target="_blank" rel="noopener noreferrer">nPerf Privacy Policy</a>. This map service is separate from our advertising and analytics choices.</p>
+
+        <p id="crossword-font-privacy">In the updated version of the Crossword web application that serves the Inter typeface locally, the font is delivered by our application hosting and does not require a request to Google Fonts. Older versions, including a previously installed or cached version that has not yet updated, may still request the font through Google Fonts. Such requests may transmit your IP address and technical browser information to Google, independently of advertising and analytics choices. For those earlier versions, see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
 
         <h2>8. Donations and Payments</h2>
         <p>Donations made through PayPal or Stripe are processed directly by those payment providers.</p>
@@ -210,6 +217,8 @@
             versions or the Apps &amp; Games website, the website-related disclosures
             in this policy also apply where the relevant services are present.
         </p>
+
+        <p id="web-version-check-privacy">Where an Apps &amp; Games web application or web page offers our public version-register check, selecting Check for updates requests a product-specific public JSON file from appsandgames.org to compare the published version with the local version. This HTTPS GET request uses no cookies or referrer and does not send form entries, saved app content, payment information or app-generated device identifiers. As with other web requests, the hosting service may receive the IP address and technical connection information. The version-register check itself does not request advertisements or analytics and does not automatically download or install an application. An installable web app may also check for updates separately through the browser's service worker.</p>
 
         <h3>12.1. Digital Clock</h3>
         <p>

@@ -13,7 +13,7 @@ test("nine countries, five languages, no ad vendor source in static HTML",()=>{
   for(const code of ["CH","HR","DE","IT","AT","FR","ES","GB","US"])assert.match(script,new RegExp("'"+code+"'"));
   for(const lang of ["en","hr","de","it","es"])assert.match(script,new RegExp("\\b"+lang+":\\{"));
   assert.doesNotMatch(html,/bauval\.org|data-ad-placement/);
-  assert.equal((html.match(/src="\.\/adsterra-banner-loader\.js"/g)||[]).length,2);
+  assert.equal((html.match(/src="\.\/adsterra-banner-loader\.js\?v=phase156-consent"/g)||[]).length,2);
   assert.match(html,/https:\/\/appsandgames\.org\/privacy-choice\.js/);
   assert.match(css,/@media\(max-width:550px\)/);
 });
@@ -46,8 +46,8 @@ test("standard portal header and consent-gated responsive Adsterra placement",()
   assert.match(html,/data-ad-size="728x90"/);
   assert.match(html,/data-ad-size="320x50"/);
   assert.doesNotMatch(html,/bauval\.org|https:\/\/.*adsterra/);
-  assert.match(html,/id="ad-desktop-slot"[^>]*hidden><script src="\.\/adsterra-banner-loader\.js" data-unit="desktop"/);
-  assert.match(html,/id="ad-mobile-slot"[^>]*hidden><script src="\.\/adsterra-banner-loader\.js" data-unit="mobile"/);
+  assert.match(html,/id="ad-desktop-slot"[^>]*hidden><script src="\.\/adsterra-banner-loader\.js\?v=phase156-consent" data-unit="desktop"/);
+  assert.match(html,/id="ad-mobile-slot"[^>]*hidden><script src="\.\/adsterra-banner-loader\.js\?v=phase156-consent" data-unit="mobile"/);
   assert.match(css,/@media\(max-width:799px\)/);
   assert.match(css,/\.future-ad-area \.ad-slot\[hidden\]\{display:none!important\}/);
   assert.match(css,/\.future-ad-area\[hidden\]\{display:none!important\}/);

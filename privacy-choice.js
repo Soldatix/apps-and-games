@@ -25,7 +25,7 @@
       partnerHeading: "Partners and details", partners: "Current providers: Google Analytics for analytics, and Adsterra for advertising on approved Apps & Games pages. New or materially changed partners require a new consent request.",
       adPolicy: "Adsterra Privacy Policy", adCookies: "Adsterra Cookies Policy",
       withdraw: "You can withdraw either permission here at any time. Declining never blocks access to Apps & Games.",
-      error: "Unable to save your choice. Nonessential scripts will remain disabled."
+      error: "Unable to save your choice. Your privacy settings may not have been fully updated. Please try again."
     },
     hr: {
       title: "Vaši izbori privatnosti",
@@ -37,7 +37,7 @@
       partnerHeading: "Partneri i detalji", partners: "Trenutačni pružatelji: Google Analytics za analitiku i Adsterra za oglase na odobrenim Apps & Games stranicama. Novi ili bitno promijenjeni partneri zahtijevaju novu privolu.",
       adPolicy: "Pravila privatnosti Adsterre", adCookies: "Adsterra kolačići",
       withdraw: "Bilo koju privolu ovdje možete povući u svakom trenutku. Odbijanje ne ograničava pristup Apps & Games.",
-      error: "Odabir se ne može spremiti. Neobavezne skripte ostat će isključene."
+      error: "Odabir se ne može spremiti. Postavke privatnosti možda nisu u potpunosti ažurirane. Pokušajte ponovno."
     },
     de: {
       title: "Ihre Datenschutzeinstellungen",
@@ -49,7 +49,7 @@
       partnerHeading: "Partner und Details", partners: "Aktuelle Anbieter: Google Analytics für Analysen und Adsterra für Werbung auf freigegebenen Apps & Games-Seiten. Neue oder wesentlich veränderte Partner erfordern eine neue Einwilligung.",
       adPolicy: "Adsterra Datenschutz", adCookies: "Adsterra Cookies",
       withdraw: "Sie können jede Einwilligung hier jederzeit widerrufen. Ablehnen schränkt die Website nicht ein.",
-      error: "Auswahl konnte nicht gespeichert werden. Optionale Skripte bleiben deaktiviert."
+      error: "Auswahl konnte nicht gespeichert werden. Ihre Datenschutzeinstellungen wurden möglicherweise nicht vollständig aktualisiert. Bitte versuchen Sie es erneut."
     },
     it: {
       title: "Le tue scelte sulla privacy",
@@ -61,7 +61,7 @@
       partnerHeading: "Partner e dettagli", partners: "Fornitori attuali: Google Analytics per le analisi e Adsterra per annunci nelle pagine Apps & Games approvate. Nuovi partner o modifiche sostanziali richiederanno un nuovo consenso.",
       adPolicy: "Privacy Adsterra", adCookies: "Cookie Adsterra",
       withdraw: "Puoi revocare qualsiasi consenso in ogni momento. Rifiutare non limita l'accesso.",
-      error: "Impossibile salvare la scelta. Gli script facoltativi resteranno disattivati."
+      error: "Impossibile salvare la scelta. Le preferenze sulla privacy potrebbero non essere state aggiornate completamente. Riprova."
     },
     es: {
       title: "Tus opciones de privacidad",
@@ -73,10 +73,61 @@
       partnerHeading: "Socios y detalles", partners: "Proveedores actuales: Google Analytics para analítica y Adsterra para anuncios en páginas Apps & Games aprobadas. Los socios nuevos o cambios importantes requerirán un nuevo consentimiento.",
       adPolicy: "Privacidad Adsterra", adCookies: "Cookies Adsterra",
       withdraw: "Puedes retirar cualquier permiso aquí en cualquier momento. Rechazar no restringe el sitio.",
-      error: "No se pudo guardar la elección. Los scripts opcionales permanecerán desactivados."
+      error: "No se pudo guardar la elección. Es posible que tus preferencias de privacidad no se hayan actualizado por completo. Inténtalo de nuevo."
+    },
+    fr: {
+      "title": "Vos choix de confidentialité",
+      "intro": "Nous utilisons des technologies facultatives pour les statistiques et la publicité. Choisissez ce que vous souhaitez autoriser. Apps & Games fonctionne sans ces technologies ; vous pouvez modifier vos choix à tout moment.",
+      "accept": "Tout accepter",
+      "reject": "Tout refuser",
+      "manage": "Paramètres",
+      "preferences": "Choix de confidentialité",
+      "save": "Enregistrer les choix",
+      "cancel": "Annuler",
+      "policy": "Politique de confidentialité",
+      "analytics": "Statistiques du site",
+      "analyticsInfo": "Google Analytics mesure les visites et l’utilisation du site.",
+      "advertising": "Publicité",
+      "advertisingInfo": "Les partenaires publicitaires peuvent utiliser les informations sur l’appareil, les identifiants, les cookies et les interactions avec les annonces pour leur diffusion, leur mesure ou leur personnalisation.",
+      "partnerHeading": "Partenaires et détails",
+      "partners": "Prestataires actuels : Google Analytics pour les statistiques et Adsterra pour la publicité sur les pages Apps & Games approuvées. De nouveaux partenaires ou des changements substantiels nécessitent une nouvelle demande de consentement.",
+      "adPolicy": "Politique de confidentialité d’Adsterra",
+      "adCookies": "Politique de cookies d’Adsterra",
+      "withdraw": "Vous pouvez retirer chaque autorisation ici à tout moment. Le refus ne bloque jamais l’accès à Apps & Games.",
+      "error": "Impossible d’enregistrer votre choix. Vos préférences de confidentialité n’ont peut-être pas été entièrement mises à jour. Réessayez."
     }
   };
 
+  const scopeNotes = {
+    "en": "Advertising is temporarily paused on the updated Mobile Coverage page; older versions may still load ads. On the main portal, a matching local and shared choice is needed to enable optional services.",
+    "hr": "Oglasi su privremeno pauzirani na ažuriranoj stranici Mobile Coverage; starije verzije još mogu učitavati oglase. Na glavnom portalu neobavezne usluge zahtijevaju podudaran lokalni i zajednički izbor.",
+    "de": "Werbung ist auf der aktualisierten Mobile-Coverage-Seite vorübergehend pausiert; ältere Versionen können weiterhin Werbung laden. Auf dem Hauptportal ist für optionale Dienste eine übereinstimmende lokale und gemeinsame Auswahl nötig.",
+    "it": "La pubblicità è temporaneamente sospesa nella pagina Mobile Coverage aggiornata; le versioni precedenti possono ancora caricare annunci. Sul portale principale i servizi facoltativi richiedono scelte locali e condivise coincidenti.",
+    "es": "La publicidad está temporalmente suspendida en la página actualizada de Mobile Coverage; las versiones anteriores aún pueden cargar anuncios. En el portal principal, los servicios opcionales requieren que coincidan la elección local y la compartida.",
+    "fr": "La publicité est temporairement suspendue sur la page Mobile Coverage mise à jour ; les anciennes versions peuvent encore charger des annonces. Sur le portail principal, les services facultatifs nécessitent des choix local et partagé concordants."
+  };
+
+  // The paused Coverage surface links to the canonical portal, rather than writing
+  // a separate origin's local consent. The management entry never loads optional services.
+  const isCoverage = location.hostname === "mobile-coverage.appsandgames.org";
+  const managementEntry = location.hostname === "appsandgames.org" &&
+    new URLSearchParams(location.search || "").get("privacy") === "manage";
+  const confirmationNotes = {
+    en: "Your local and shared choices differ. Please confirm your choices again; optional services remain off on this page until confirmed.",
+    hr: "Lokalni i zajednički izbor razlikuju se. Ponovno potvrdite izbor; neobavezne usluge na ovoj stranici do tada ostaju isključene.",
+    de: "Lokale und gemeinsame Auswahl unterscheiden sich. Bitte bestätigen Sie Ihre Auswahl erneut; optionale Dienste bleiben auf dieser Seite bis dahin deaktiviert.",
+    it: "Le scelte locali e condivise differiscono. Conferma nuovamente le scelte; i servizi facoltativi su questa pagina restano disattivati fino alla conferma.",
+    es: "Las preferencias locales y compartidas difieren. Confirma tus preferencias de nuevo; los servicios opcionales de esta página permanecerán desactivados hasta entonces.",
+    fr: "Les choix local et partagé diffèrent. Confirmez de nouveau vos choix ; les services facultatifs restent désactivés sur cette page jusqu’à confirmation."
+  };
+  const coverageNotes = {
+    en: "To change or withdraw your choices, open privacy settings on Apps & Games. No change is saved here; complete your choice on the portal.",
+    hr: "Za promjenu ili povlačenje privole otvorite postavke privatnosti na Apps & Games. Ovdje se ništa ne sprema; dovršite izbor na portalu.",
+    de: "Öffnen Sie zum Ändern oder Widerrufen die Datenschutzeinstellungen auf Apps & Games. Hier wird nichts gespeichert; schließen Sie Ihre Auswahl im Portal ab.",
+    it: "Per modificare o revocare le scelte, apri le impostazioni della privacy su Apps & Games. Qui non viene salvata alcuna modifica; completa la scelta sul portale.",
+    es: "Para cambiar o retirar tus preferencias, abre la configuración de privacidad en Apps & Games. Aquí no se guarda ningún cambio; completa tu elección en el portal.",
+    fr: "Pour modifier ou retirer vos choix, ouvrez les paramètres de confidentialité sur Apps & Games. Aucun changement n’est enregistré ici ; terminez votre choix sur le portail."
+  };
   const validTimestamp = value =>
     Number.isFinite(value) && Date.now() >= value && Date.now() - value <= MAX_AGE;
 
@@ -97,13 +148,18 @@
       return value ? validate(JSON.parse(decodeURIComponent(value.slice(SHARED_COOKIE.length + 1)))) : null;
     } catch (_) { return null; }
   };
+  const sameRecord = (actual, expected) => !!actual && !!expected &&
+    actual.version === expected.version && actual.partnerRevision === expected.partnerRevision &&
+    actual.timestamp === expected.timestamp && actual.analytics === expected.analytics &&
+    actual.advertising === expected.advertising;
+  const isPortal = ["appsandgames.org", "www.appsandgames.org"].includes(location.hostname);
   const writeShared = record => {
     const maxAge = Math.floor((MAX_AGE - (Date.now() - record.timestamp)) / 1000);
     if (maxAge <= 0) return false;
     try {
       document.cookie = SHARED_COOKIE + "=" + encodeURIComponent(JSON.stringify(record)) +
         "; Domain=appsandgames.org; Path=/; Max-Age=" + maxAge + "; SameSite=Lax; Secure";
-      return !!readShared();
+      return sameRecord(readShared(), record);
     } catch (_) { return false; }
   };
   const readPreferences = () => {
@@ -111,7 +167,10 @@
     if (shared && (!local || shared.timestamp >= local.timestamp)) return shared;
     return local;
   };
-  const readChoice = () => readPreferences()?.analytics ?? null;
+  const readChoice = () => {
+    const local = readLocal(), shared = readShared();
+    return sameRecord(local, shared) ? local.analytics : null;
+  };
 
   const legacyChoices = () => {
     let analytics = null, advertising = null;
@@ -133,31 +192,26 @@
 
   const store = (analytics, advertising) => {
     if (typeof analytics !== "boolean" || typeof advertising !== "boolean") return false;
-    try {
-      const record = {version: 1, partnerRevision: PARTNER_REVISION,
-        analytics, advertising, timestamp: Date.now()};
-      localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
-      // If the shared cookie is blocked, fail closed for cross-subdomain advertising.
-      // The portal still remembers this choice locally.
-      writeShared(record);
-      const saved = readPreferences();
-      return !!saved && saved.analytics === analytics && saved.advertising === advertising;
-    } catch (_) { return false; }
+    const record = {version: 1, partnerRevision: PARTNER_REVISION,
+      analytics, advertising, timestamp: Date.now()};
+    // Attempt both writes independently; only exact readback of both is success.
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify(record)); } catch (_) {}
+    const sharedSaved = writeShared(record);
+    return sharedSaved && sameRecord(readLocal(), record) && sameRecord(readShared(), record);
   };
 
-  // Only migrate previously recorded opt-ins for the SAME disclosed providers;
-  // never silently migrate if new partners/purposes are introduced.
-  const migrateExistingChoices = () => {
-    if (readPreferences() || PARTNER_REVISION !== "adsterra-2026-11") return;
-    const old = legacyChoices();
-    if (old.analytics !== null && old.advertising !== null) store(old.analytics, old.advertising);
-  };
+  // Only explicit choices write consent; do not renew or backfill on startup.
 
   let analyticsLoaded = false, currentDialog = null, lastFocused = null;
   const language = () => {
     const picker = document.getElementById("languageSelect") || document.getElementById("language");
     const preferred = picker?.value || document.documentElement.lang || navigator.language || "en";
     return LANGS[preferred.slice(0,2).toLowerCase()] || LANGS.en;
+  };
+  const localeKey = t => Object.keys(LANGS).find(key => LANGS[key] === t) || "en";
+  const scopeNote = t => scopeNotes[localeKey(t)];
+  const goToPortalPreferences = () => {
+    window.location.assign("https://appsandgames.org/?privacy=manage&lang=" + localeKey(language()));
   };
   const element = (tag, className, value) => {
     const node = document.createElement(tag);
@@ -173,7 +227,7 @@
   };
   const privacyLink = t => {
     const link = element("a", "ag-privacy-link", t.policy);
-    link.href = "https://appsandgames.org/privacy-policy";
+    link.href = t === LANGS.fr ? "https://appsandgames.org/privacy-policy-fr" : "https://appsandgames.org/privacy-policy";
     return link;
   };
   const externalLink = (caption, url) => {
@@ -194,7 +248,7 @@
     }
   };
   const loadAnalyticsOnlyAfterConsent = () => {
-    if (analyticsLoaded || readChoice() !== true ||
+    if (managementEntry || analyticsLoaded || readChoice() !== true ||
         !["appsandgames.org", "www.appsandgames.org"].includes(location.hostname)) return;
     analyticsLoaded = true;
     window["ga-disable-" + GA_ID] = false;
@@ -221,24 +275,36 @@
   const closeBanner = () => document.getElementById("ag-privacy-banner")?.remove();
 
   const choose = (analytics, advertising, errorHost) => {
+    if (isCoverage) { goToPortalPreferences(); return; }
+    if (!analytics) {
+      window["ga-disable-" + GA_ID] = true;
+      try { removeGaCookies(); } catch (_) { /* Cookie access may be blocked. */ }
+    }
+    if (!advertising && isPortal) {
+      // Hide existing slots and remove their frames locally; cannot undo prior requests.
+      for (const slot of document.querySelectorAll(".ag-ad-slot")) {
+        slot.hidden = true;
+        for (const frame of slot.querySelectorAll("iframe")) frame.remove();
+      }
+    }
     if (!store(analytics, advertising)) {
       const message = element("p", "ag-privacy-error", language().error);
       message.setAttribute("role", "alert");
       (errorHost || document.getElementById("ag-privacy-banner") || currentDialog)?.append(message);
       return;
     }
-    if (!analytics) {
-      window["ga-disable-" + GA_ID] = true;
-      removeGaCookies();
-    }
-    // A full navigation ensures the existing Adsterra iframes stop after withdrawal,
-    // and its parser-time original GET CODE runs only when consent is stored.
+    // Reload only after exact confirmation; a failed save is not full withdrawal.
     closeDialog();
     closeBanner();
-    window.location.reload();
+    if (managementEntry) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("privacy");
+      window.location.replace(url.href);
+    } else window.location.reload();
   };
 
   const openPreferences = () => {
+    if (isCoverage) { goToPortalPreferences(); return; }
     if (currentDialog) return;
     const t = language();
     lastFocused = document.activeElement;
@@ -249,7 +315,7 @@
     panel.setAttribute("aria-labelledby", "ag-privacy-dialog-title");
     const title = element("h2", "", t.title);
     title.id = "ag-privacy-dialog-title";
-    const intro = element("p", "", t.intro);
+    const intro = element("p", "", t.intro + " " + scopeNote(t));
     const existing = readPreferences();
     const earlier = legacyChoices();
     const switchRow = (name, description, checked, id) => {
@@ -297,7 +363,10 @@
   };
 
   const showBanner = () => {
-    if (readPreferences() || document.getElementById("ag-privacy-banner")) return;
+    const local = readLocal(), shared = readShared();
+    const incomplete = isPortal && !!local && !sameRecord(local, shared);
+    const confirmation = isPortal && !!shared && (shared.analytics || shared.advertising) && !sameRecord(local, shared);
+    if ((readPreferences() && !incomplete && !confirmation) || document.getElementById("ag-privacy-banner")) return;
     const t = language();
     const banner = element("aside","ag-privacy-banner");
     banner.id = "ag-privacy-banner";
@@ -306,12 +375,19 @@
     const links = element("div","ag-privacy-links");
     links.append(privacyLink(t));
     const buttons = element("div","ag-privacy-actions");
-    buttons.append(
-      action(t.reject,"ag-privacy-btn ag-privacy-secondary",()=>choose(false,false,banner)),
-      action(t.manage,"ag-privacy-btn ag-privacy-tertiary",openPreferences),
-      action(t.accept,"ag-privacy-btn ag-privacy-primary",()=>choose(true,true,banner))
-    );
-    banner.append(element("h2","",t.title),element("p","",t.intro),links,buttons);
+    if (isCoverage) {
+      buttons.append(action(t.preferences,"ag-privacy-btn ag-privacy-primary",openPreferences));
+    } else {
+      buttons.append(
+        action(t.reject,"ag-privacy-btn ag-privacy-secondary",()=>choose(false,false,banner)),
+        action(t.manage,"ag-privacy-btn ag-privacy-tertiary",openPreferences),
+        action(t.accept,"ag-privacy-btn ag-privacy-primary",()=>choose(true,true,banner))
+      );
+    }
+    banner.append(element("h2","",t.title),element("p","",(isCoverage ? coverageNotes[localeKey(t)] : t.intro) + " " + scopeNote(t)),links,buttons);
+    if (incomplete || confirmation) {
+      banner.append(element("p", "ag-privacy-explain ag-privacy-confirmation", confirmationNotes[localeKey(t)]));
+    }
     document.body.append(banner);
   };
   const addPersistentControl = () => {
@@ -322,13 +398,10 @@
     footer.append(button);
   };
   const start = () => {
-    migrateExistingChoices();
-    // Backfill a valid previous portal choice without resetting its expiry.
-    const current = readPreferences(), shared = readShared();
-    if (current && (!shared || current.timestamp > shared.timestamp)) writeShared(current);
     addPersistentControl();
     if (readChoice() === true) loadAnalyticsOnlyAfterConsent();
     showBanner();
+    if (managementEntry) openPreferences();
     (document.getElementById("languageSelect") || document.getElementById("language"))?.addEventListener("change",() => {
       const control = document.getElementById("ag-privacy-choices");
       if (control) control.textContent = language().preferences;

@@ -9,7 +9,7 @@ const consent=read("privacy-choice.js");
 const loader=read("adsterra-banner-loader.js");
 const homepage=read("index.html");
 
-function makeDom(stored={}) {
+function makeDom(stored={},hostname="appsandgames.org",search="",shared="") {
   const memory=new Map(Object.entries(stored));
   const nodes=[];
   const createElement=tag=>{
@@ -31,18 +31,21 @@ function makeDom(stored={}) {
   const callbacks={};
   const document={
     body,head:createElement("head"),readyState:"loading",documentElement:{lang:"en"},
-    cookie:"",activeElement:null,createElement,getElementById,
+    activeElement:null,createElement,getElementById,
     querySelector:s=>s===".footer-links"?footer:s==="footer"?footer:null,
     addEventListener:(type,cb)=>{callbacks[type]=cb;}
   };
+  Object.defineProperty(document,"cookie",{get:()=>shared,set:v=>{if(v.startsWith("ag_privacy_choices_v1="))shared=v.split(";")[0]}});
   const storage={getItem:key=>memory.has(key)?memory.get(key):null,
     setItem:(key,value)=>memory.set(key,value)};
   let reloads=0;
-  const window={location:{reload(){reloads++;}},dataLayer:[]};
-  const location={hostname:"appsandgames.org"};
-  runInNewContext(consent,{document,window,localStorage:storage,location,navigator:{language:"en"},Date});
+  let target=null;
+  const window={location:{reload(){reloads++;},assign(v){target=v},replace(v){target=v},href:"https://"+hostname+"/"+search},dataLayer:[]};
+  const location={hostname,search};
+  document.querySelectorAll=()=>[];
+  runInNewContext(consent,{document,window,localStorage:storage,location,navigator:{language:"en"},Date,URL,URLSearchParams});
   callbacks.DOMContentLoaded();
-  return {nodes,memory,document,window,footer,
+  return {nodes,memory,document,window,footer,get target(){return target},
     get banner(){return getElementById("ag-privacy-banner");},
     get dialog(){return getElementById("ag-privacy-dialog-title");},
     get reloads(){return reloads;}
@@ -81,15 +84,13 @@ test("Accept all persists both choices then reloads; Reject all persists neither
   }
 });
 
-test("prior explicit analytics and Adsterra choices can be migrated without new opt-in",()=>{
+test("legacy choices are not silently migrated; explicit choice still required",()=>{
   const d=makeDom({
     appsGamesWebAnalyticsChoiceV1:JSON.stringify({version:1,analytics:false,updatedAt:new Date().toISOString()}),
     appsGamesAdsterraChoiceV2:JSON.stringify({version:2,choice:"allow",when:Date.now()})
   });
-  const record=JSON.parse(d.memory.get("appsGamesPrivacyConsentV1"));
-  assert.equal(record.analytics,false);
-  assert.equal(record.advertising,true);
-  assert.equal(d.banner,null);
+  assert.equal(d.memory.has("appsGamesPrivacyConsentV1"),false);
+  assert.ok(d.banner);
 });
 
 test("all five languages and vendor disclosures are in the shared control",()=>{
@@ -102,8 +103,25 @@ test("all five languages and vendor disclosures are in the shared control",()=>{
   assert.match(consent,/readChoice\(\) !== true \|\|/);
   assert.doesNotMatch(consent,/adsbygoogle|googlesyndication/);
   assert.match(loader,/appsGamesPrivacyConsentV1/);
-  assert.match(loader,/if \(!selected \|\| selected\.advertising !== true\) return;/);
+  assert.match(loader,/local\.advertising !== true\) return;/);
   assert.match(loader,/record\.partnerRevision === "adsterra-2026-11"/);
   const htmls=readdirSync(root).filter(x=>x.endsWith(".html")&&!x.startsWith("google"));
-  for(const filename of htmls)assert.match(read(filename),/src="privacy-choice\.js"/);
+  for(const filename of htmls)assert.match(read(filename),/src="privacy-choice\.js(?:\?v=phase156-consent)?"/);
+});
+
+test("Coverage footer and fresh banner open canonical portal without writing consent",()=>{
+ const d=makeDom({},"mobile-coverage.appsandgames.org");
+ assert.equal(buttons(d.banner).length,1);
+ buttons(d.banner)[0].listeners.click();
+ assert.equal(d.target,"https://appsandgames.org/?privacy=manage&lang=en");
+ assert.equal(d.memory.has("appsGamesPrivacyConsentV1"),false);assert.equal(d.dialog,null);
+ d.nodes.find(n=>n.id==="ag-privacy-choices").listeners.click();
+ assert.equal(d.target,"https://appsandgames.org/?privacy=manage&lang=en");
+});
+test("newer shared denial is neutral reconfirmation, not a failed save",()=>{
+ const record={version:1,partnerRevision:"adsterra-2026-11",analytics:true,advertising:true,timestamp:Date.now()-10000};
+ const denial={...record,analytics:false,advertising:false,timestamp:record.timestamp+1000};
+ const d=makeDom({appsGamesPrivacyConsentV1:JSON.stringify(record)},"appsandgames.org","","ag_privacy_choices_v1="+encodeURIComponent(JSON.stringify(denial)));
+ assert.ok(d.banner);assert.ok(d.nodes.some(n=>n.className.includes("ag-privacy-confirmation")));
+ assert.ok(!d.nodes.some(n=>n.className==="ag-privacy-error"));
 });

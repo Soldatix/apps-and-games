@@ -19,3 +19,8 @@
   Access-Control-Allow-Origin: *
   Cache-Control: no-cache, no-store, must-revalidate
   X-Content-Type-Options: nosniff
+
+/privacy-choice.js
+  Cache-Control: no-store
+/adsterra-banner-loader.js
+  Cache-Control: no-store

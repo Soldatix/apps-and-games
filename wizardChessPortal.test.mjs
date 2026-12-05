@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read = p => readFileSync(new URL('./'+p,import.meta.url),'utf8');
+// The FR extension uses a JS identifier key; normalize only that key for strict JSON parsing.
+const parseLocaleObject = source => JSON.parse(source.replace(/(^[ \t]*)fr(?=\s*:)/gm, '$1"fr"'));
 const idx=read('index.html'), js=read('script.js'), detail=read('wizard-chess-3d.html'),i18n=read('detail-i18n.js');
 test('chess static catalog and dynamic catalog',()=>{assert.match(idx,/href="wizard-chess-3d"/);assert.match(js,/detailsUrl: "wizard-chess-3d"/);});
 test('existing catalog indexes and appended index 12',()=>{assert.match(js,/cardTranslations\[language\]\[11\] = habitText\.card/);assert.match(js,/cardTranslations\[language\]\[12\] = entry\.card/);});
@@ -22,13 +24,16 @@ test('Windows and Web/PWA V1.2.0 are both advertised as online capable',()=>{
  assert.match(idx,/private online multiplayer and rematches with automatic color swaps on Web\/PWA and Windows V1\.2\.0/);
 });
 test('all chess translations and dynamic cards agree with the released version',()=>{
- const catalog=JSON.parse(js.match(/const wizardChessPortalI18n = (\{[\s\S]*?\n\});/)[1]);
+ const catalog=parseLocaleObject(js.match(/const wizardChessPortalI18n = (\{[\s\S]*?\n\});/)[1]);
  const detailTranslations=JSON.parse(i18n.match(/"wizard-chess-3d": (\{[\s\S]*?\n        \}),/)[1]);
- const platformTranslations=JSON.parse(i18n.match(/if \(slug === "wizard-chess-3d"\) \{\s*const w = (\{[\s\S]*?\n\})\[language\];/)[1]);
- for(const lang of ['en','hr','de','it','es']){
+ const platformTranslations=parseLocaleObject(i18n.match(/if \(slug === "wizard-chess-3d"\) \{\s*const w = (\{[\s\S]*?\n\})\[language\];/)[1]);
+ const frenchDetail=i18n.match(/^[ \t]*pages\["wizard-chess-3d"\]\.fr\s*=\s*(\{.*\});[ \t]*$/m);
+ assert.ok(frenchDetail);
+ detailTranslations.fr=JSON.parse(frenchDetail[1]);
+ for(const lang of ['en','hr','de','it','es','fr']){
   assert.match(catalog[lang].card[0],/Windows V1\.2\.0/);
   for(const key of ['description','subtitle','text','info']) assert.match(detailTranslations[lang][key],/V1\.2\.0/);
-  assert.match(detailTranslations[lang].info,/privacy-policy#animated-3d-chess/);
+  assert.match(detailTranslations[lang].info,lang==='fr'?/privacy-policy-fr#animated-3d-chess/:/privacy-policy#animated-3d-chess/);
   assert.match(platformTranslations[lang].webDescription,/Windows V1\.2\.0/);
   assert.match(platformTranslations[lang].storeDescription,/1\.2\.0\.0/);
   assert.doesNotMatch(JSON.stringify([catalog[lang],detailTranslations[lang],platformTranslations[lang]]),/V1\.1/);
@@ -42,14 +47,14 @@ test('both platform version labels and rematch disclosure',()=>{
  assert.doesNotMatch(detail,/Windows V1\.1|Web\/PWA V1\.1/);
 });
 
-test('Portable download, matching source, checksum, and five localized security messages',()=>{
+test('Portable download, matching source, checksum, and six localized security messages',()=>{
  const p=JSON.parse(read('downloads/animated-3d-chess/versions.json'));
  assert.equal(p.productId,'apps-games-animated-3d-chess');
  assert.equal(p.platforms.windowsPortable.published,true);
  assert.equal(p.platforms.windowsPortable.downloadUrl,'https://appsandgames.org/wizard-chess-3d');
  for(const s of ["https://github.com/Soldatix/Animated3DChess-Windows-Source/releases/download/animated-3d-chess-portable-v1.2.0/Animated3DChess-Portable-v1.2.0-x64.zip","https://github.com/Soldatix/Animated3DChess-Windows-Source/releases/download/animated-3d-chess-portable-v1.2.0/Animated3DChess-Portable-v1.2.0-Corresponding-Source.zip","https://github.com/Soldatix/Animated3DChess-Windows-Source/releases/tag/animated-3d-chess-portable-v1.2.0","c40f2f0f2184f5ab61eb169e675394b062cca1d576f8f55a9385120d2fee7f4f","Animated3DChess-Portable-v1.2.0-x64.zip"]) assert.ok(detail.includes(s),s);
- const translations=JSON.parse(i18n.match(/const chessPortable = (\{[\s\S]*?\n\});/)[1]);
- for(const k of ['en','hr','de','it','es']) assert.equal(translations[k].length,8);
+ const translations=parseLocaleObject(i18n.match(/const chessPortable = (\{[\s\S]*?\n\});/)[1]);
+ for(const k of ['en','hr','de','it','es','fr']) assert.equal(translations[k].length,8);
  assert.match(read('privacy-policy.html'),/id="chess-portable-privacy"/);
  assert.match(detail,/Never bypass malware detections or disable SmartScreen/);
 });

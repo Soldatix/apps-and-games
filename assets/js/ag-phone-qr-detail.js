@@ -6,7 +6,8 @@
     hr: ["Otvori na mobitelu", "Sakrij QR", "Skenirajte kamerom mobitela za otvaranje web-verzije.", "QR kod"],
     de: ["Auf dem Handy öffnen", "QR ausblenden", "Mit der Handykamera scannen, um die Webversion zu öffnen.", "QR-Code"],
     it: ["Apri sul telefono", "Nascondi QR", "Scansiona con la fotocamera del telefono per aprire la versione web.", "Codice QR"],
-    es: ["Abrir en el móvil", "Ocultar QR", "Escanea con la cámara del móvil para abrir la versión web.", "Código QR"]
+    es: ["Abrir en el móvil", "Ocultar QR", "Escanea con la cámara del móvil para abrir la versión web.", "Código QR"],
+    fr: ["Ouvrir sur le téléphone", "Masquer le code QR", "Scannez avec l’appareil photo de votre téléphone pour ouvrir la version Web.", "Code QR"]
 };
     const nodes = Array.from(document.querySelectorAll(".ag-phone-qr[data-ag-phone-url]"));
     if (!nodes.length) return;

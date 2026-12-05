@@ -10,6 +10,7 @@
   const script = document.currentScript;
   const slot = script && script.parentElement;
   if (!slot || document.readyState !== "loading") return;
+  if (new URLSearchParams(location.search || "").get("privacy") === "manage") return;
   const unit = script.dataset.unit;
   const validDevice = unit === "desktop"
     ? matchMedia("(min-width: 800px)").matches
@@ -17,9 +18,7 @@
       ? matchMedia("(min-width: 320px) and (max-width: 799px)").matches
       : unit === "sidebar" && matchMedia("(min-width: 1280px)").matches;
   if (!validDevice) return;
-  // Match the shared privacy dialog's selection order: newest valid local
-  // preference or first-party consent cookie. Mobile visits via a different
-  // subdomain may have only the shared cookie on this origin.
+  // On this portal origin, require matching local and shared choices.
   const validConsent = raw => {
     try {
       const record = JSON.parse(raw || "null");
@@ -41,9 +40,10 @@
     if (part) shared = validConsent(decodeURIComponent(
       part.slice("ag_privacy_choices_v1=".length)));
   } catch (_) { /* Invalid or unavailable cookie: no shared consent. */ }
-  const selected = shared && (!local || shared.timestamp >= local.timestamp)
-    ? shared : local;
-  if (!selected || selected.advertising !== true) return;
+  // A partial or unconfirmed choice is not permission to insert a new ad.
+  if (!local || !shared || local.timestamp !== shared.timestamp ||
+      local.analytics !== shared.analytics || local.advertising !== shared.advertising ||
+      local.advertising !== true) return;
   const snippets = {
     desktop: "<script>\n  atOptions = {\n    'key' : '3e88187807f72645af6b39e90957f6a8',\n    'format' : 'iframe',\n    'height' : 90,\n    'width' : 728,\n    'params' : {}\n  };\n</script>\n<script src=\"https://bauval.org/22/3e88187807f72645af6b39e90957f6a8\"></script>",
     mobile: "<script>\n  atOptions = {\n    'key' : 'fc02ce1675aa14021ad3dee29c123264',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n</script>\n<script src=\"https://bauval.org/22/fc02ce1675aa14021ad3dee29c123264\"></script>",

@@ -1,14 +1,15 @@
 (() => {
   'use strict';
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.0.1';
   const SELECTOR = 'select[data-ag-language-menu], select#languageSelect';
   const LANGUAGES = [
     { value: 'en', code: 'EN', name: 'English' },
     { value: 'hr', code: 'HR', name: 'Hrvatski' },
     { value: 'de', code: 'DE', name: 'Deutsch' },
     { value: 'it', code: 'IT', name: 'Italiano' },
-    { value: 'es', code: 'ES', name: 'Español' }
+    { value: 'es', code: 'ES', name: 'Español' },
+    { value: 'fr', code: 'FR', name: 'Français' }
   ];
 
   const FLAGS = {
@@ -16,7 +17,8 @@
     hr: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="6.667" fill="#ff0000"/><rect y="6.667" width="30" height="6.666" fill="#fff"/><rect y="13.333" width="30" height="6.667" fill="#171796"/><path d="M12 5.4h6v6.4c0 2.25-1.25 3.65-3 4.45-1.75-.8-3-2.2-3-4.45z" fill="#fff" stroke="#d1182b" stroke-width=".55"/><path d="M12.35 6h1.1v1.1h-1.1zm2.2 0h1.1v1.1h-1.1zm2.2 0h.9v1.1h-.9zm-3.3 1.1h1.1v1.1h-1.1zm2.2 0h1.1v1.1h-1.1zm-3.3 2.2h1.1v1.1h-1.1zm2.2 0h1.1v1.1h-1.1zm2.2 0h.9v1.1h-.9zm-3.3 1.1h1.1v1.1h-1.1zm2.2 0h1.1v1.1h-1.1z" fill="#d1182b"/></svg>',
     de: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="6.667" fill="#000"/><rect y="6.667" width="30" height="6.666" fill="#dd0000"/><rect y="13.333" width="30" height="6.667" fill="#ffce00"/></svg>',
     it: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>',
-    es: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="5" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/><rect y="15" width="30" height="5" fill="#aa151b"/><rect x="8" y="7" width="2.1" height="4.5" rx=".25" fill="#aa151b"/><circle cx="9.05" cy="6.7" r="1" fill="#aa151b"/></svg>'
+    es: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="5" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/><rect y="15" width="30" height="5" fill="#aa151b"/><rect x="8" y="7" width="2.1" height="4.5" rx=".25" fill="#aa151b"/><circle cx="9.05" cy="6.7" r="1" fill="#aa151b"/></svg>',
+    fr: '<svg viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg>'
   };
 
   let globalsBound = false;
@@ -161,6 +163,9 @@
     const items = () => Array.from(options.querySelectorAll('.ag-language-option'));
 
     function updateDisplay() {
+      const currentLabel = select.getAttribute('aria-label') || 'Language';
+      button.setAttribute('aria-label', currentLabel);
+      options.setAttribute('aria-label', currentLabel);
       let current = languageByValue(select.value);
       if (!languages.some(item => item.value === current.value)) current = languages[0];
       button.innerHTML = optionMarkup(current) + '<span class="ag-language-chevron" aria-hidden="true">▼</span>';
@@ -248,9 +253,10 @@
     select.addEventListener('change', updateDisplay);
 
     const languageObserver = new MutationObserver(mutations => {
-      if (mutations.some(mutation => mutation.attributeName === 'lang')) updateDisplay();
+      if (mutations.some(mutation => ['lang', 'aria-label'].includes(mutation.attributeName))) updateDisplay();
     });
     languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    languageObserver.observe(select, { attributes: true, attributeFilter: ['aria-label'] });
 
     select.insertAdjacentElement('afterend', menu);
     menu.append(button, options);

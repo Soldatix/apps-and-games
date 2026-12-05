@@ -25,13 +25,13 @@
   </script>
   <link rel="icon" href="https://appsandgames.org/assets/icons/favicon.ico">
   <link rel="stylesheet" href="./styles.css">
-  <!-- One shared privacy dialog; ads load only after its advertising opt-in. -->
+  <!-- Privacy settings open on the main portal; Coverage ads temporarily paused. -->
   <link rel="stylesheet" href="https://appsandgames.org/privacy-choice.css">
   <script>
     try { if (localStorage.getItem("theme")==="light") document.documentElement.setAttribute("data-theme","light"); }
     catch (_) {}
   </script>
-  <script defer src="https://appsandgames.org/privacy-choice.js"></script>
+  <script defer src="https://appsandgames.org/privacy-choice.js?v=phase156-consent"></script>
 <style id="ag-content-phase2-style">
 .ag-content-phase2{box-sizing:border-box;width:100%;max-width:1080px;margin:2rem auto;padding:clamp(16px,3vw,32px);overflow-wrap:anywhere;color:inherit}
 .ag-content-phase2 h2{font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.3;margin:0 0 .8rem}
@@ -76,8 +76,8 @@
        second load after explicit advertising consent. These first-party loader
        scripts do not contact Adsterra unless consent is already recorded. -->
   <section class="future-ad-area container" id="ad-area" aria-label="Advertisement" hidden>
-    <div class="ad-slot ad-slot--desktop" id="ad-desktop-slot" data-ad-size="728x90" hidden><script src="./adsterra-banner-loader.js" data-unit="desktop"></script></div>
-    <div class="ad-slot ad-slot--mobile" id="ad-mobile-slot" data-ad-size="320x50" hidden><script src="./adsterra-banner-loader.js" data-unit="mobile"></script></div>
+    <div class="ad-slot ad-slot--desktop" id="ad-desktop-slot" data-ad-size="728x90" hidden><script src="./adsterra-banner-loader.js?v=phase156-consent" data-unit="desktop"></script></div>
+    <div class="ad-slot ad-slot--mobile" id="ad-mobile-slot" data-ad-size="320x50" hidden><script src="./adsterra-banner-loader.js?v=phase156-consent" data-unit="mobile"></script></div>
   </section>
   <section class="map-shell container" aria-labelledby="mapHeading">
     <div class="map-head">

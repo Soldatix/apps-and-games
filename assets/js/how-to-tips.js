@@ -3,9 +3,9 @@
   const root = document.documentElement;
   const read = key => {try{return localStorage.getItem(key)}catch{return null}};
   const write = (key,value) => {try{localStorage.setItem(key,value)}catch{}};
-  const supported = ['en','hr','de','it','es'];
   const lang = root.lang;
-  if (supported.includes(lang)) write('appsGamesLanguage',lang);
+  // A guide's document language is not an explicit portal language choice.
+  // Keep the portal preference intact, including when French falls back to English.
   const menu = document.querySelector('#languageSelect');
   if (menu) menu.addEventListener('change', () => {
     const target = menu.selectedOptions[0]?.dataset.url;

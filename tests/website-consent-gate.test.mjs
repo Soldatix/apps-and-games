@@ -9,7 +9,7 @@ const pages=readdirSync(root).filter(x=>x.endsWith(".html")&&!x.startsWith("goog
 test("all public HTML pages load the opt-in analytics preference gate",()=>{
  for(const file of pages){
   const html=read(file);
-  assert.match(html,/src="privacy-choice\.js"/,file);
+  assert.match(html,/src="privacy-choice\.js(?:\?v=phase156-consent)?"/,file);
   assert.match(html,/href="privacy-choice\.css"/,file);
   assert.doesNotMatch(html,/src="https:\/\/www\.googletagmanager\.com\/gtag\/js/,file);
   assert.doesNotMatch(html,/src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js/,file);
