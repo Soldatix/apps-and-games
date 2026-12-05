@@ -89,6 +89,20 @@ const copy = {
     "No se pudo crear el PNG. Descarga SVG.",
     "No se pudo imprimir. Descarga el código QR.",
     "No se pudo exportar el código QR."
+  ],
+  fr: [
+    "Ouvrir sur le téléphone / Partager",
+    "Copier le lien",
+    "Partager le lien",
+    "Télécharger le PNG",
+    "Télécharger le SVG",
+    "Imprimer le code QR",
+    "Lien copié.",
+    "Sélectionnez et copiez le lien manuellement.",
+    "Le partage n’est pas disponible. Vous pouvez copier le lien.",
+    "Impossible de créer le PNG. Téléchargez plutôt le SVG.",
+    "Impossible d’imprimer. Téléchargez plutôt le code QR.",
+    "Impossible d’exporter le code QR."
   ]
 };
 const keys = ["show","copy","share","png","svg","print","copied","manual","unavailable","pngError","printError","svgError"];

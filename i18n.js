@@ -141,3 +141,325 @@ window.APP_CARD_I18N = {
         ["Guía a Neon Pac-Man por un laberinto luminoso, recoge todos los puntos, usa las bolas de poder y entra en la clasificación.", ["Arcade", "Laberinto", "Retro"]]
     ]
 };
+
+// Shared Donate copy: FR remains staged until the complete portal locale is ready.
+window.AG_DONATE_I18N = {
+  "en": {
+    "navDonate": "Donate",
+    "agDonateTitle": "Support Apps & Games",
+    "agDonateIntro": "Enjoy our free apps and games? Your voluntary support helps us improve existing applications and create new ones.",
+    "agDonateHumanTitle": "Together, we can make a difference",
+    "agDonateHumanText": "A portion of the donations we receive will be forwarded to various charitable organizations, with the largest share of these charitable contributions going to institutions caring for children without adequate parental care.",
+    "agDonateImpactLine": "Your support can make a difference beyond technology. ❤️",
+    "agDonateVoluntary": "All donations are voluntary. Our free apps and games remain free for everyone.",
+    "agDonateThanks": "Thank you for your support! ❤️",
+    "agDonateInfo": "Support our free apps and games with a voluntary donation.",
+    "agDonateOptions": "View donation options",
+    "agDonateMethods": "You can make donations to:"
+  },
+  "hr": {
+    "navDonate": "Doniraj",
+    "agDonateTitle": "Podržite Apps & Games",
+    "agDonateIntro": "Uživate u našim besplatnim aplikacijama i igrama? Vaša dobrovoljna podrška pomaže nam poboljšavati postojeće aplikacije i stvarati nove.",
+    "agDonateHumanTitle": "Zajedno možemo učiniti razliku",
+    "agDonateHumanText": "Dio primljenih donacija proslijedit ćemo različitim humanitarnim organizacijama, pri čemu će najveći dio tih humanitarnih sredstava biti namijenjen ustanovama koje skrbe o djeci bez odgovarajuće roditeljske skrbi.",
+    "agDonateImpactLine": "Vaša podrška može učiniti razliku i izvan svijeta tehnologije. ❤️",
+    "agDonateVoluntary": "Sve su donacije dobrovoljne. Naše besplatne aplikacije i igre ostaju besplatne za sve.",
+    "agDonateThanks": "Hvala vam na podršci! ❤️",
+    "agDonateInfo": "Podržite naše besplatne aplikacije i igre dobrovoljnom donacijom.",
+    "agDonateOptions": "Pogledajte mogućnosti doniranja",
+    "agDonateMethods": "Možete donirati putem:"
+  },
+  "de": {
+    "navDonate": "Spenden",
+    "agDonateTitle": "Apps & Games unterstützen",
+    "agDonateIntro": "Gefallen Ihnen unsere kostenlosen Apps und Spiele? Ihre freiwillige Unterstützung hilft uns, bestehende Anwendungen zu verbessern und neue zu entwickeln.",
+    "agDonateHumanTitle": "Gemeinsam können wir etwas bewirken",
+    "agDonateHumanText": "Einen Teil der erhaltenen Spenden leiten wir an verschiedene gemeinnützige Organisationen weiter. Der grösste Anteil dieser gemeinnützigen Zuwendungen geht an Einrichtungen, die Kinder ohne angemessene elterliche Betreuung betreuen.",
+    "agDonateImpactLine": "Ihre Unterstützung kann auch über die Technologie hinaus etwas bewirken. ❤️",
+    "agDonateVoluntary": "Alle Spenden sind freiwillig. Unsere kostenlosen Apps und Spiele bleiben für alle kostenlos.",
+    "agDonateThanks": "Vielen Dank für Ihre Unterstützung! ❤️",
+    "agDonateInfo": "Unterstützen Sie unsere kostenlosen Apps und Spiele mit einer freiwilligen Spende.",
+    "agDonateOptions": "Spendenmöglichkeiten ansehen",
+    "agDonateMethods": "Sie können über folgende Wege spenden:"
+  },
+  "it": {
+    "navDonate": "Dona",
+    "agDonateTitle": "Sostieni Apps & Games",
+    "agDonateIntro": "Ti piacciono le nostre app e i nostri giochi gratuiti? Il tuo sostegno volontario ci aiuta a migliorare le applicazioni esistenti e a crearne di nuove.",
+    "agDonateHumanTitle": "Insieme possiamo fare la differenza",
+    "agDonateHumanText": "Una parte delle donazioni ricevute sarà devoluta a diverse organizzazioni benefiche. La quota maggiore di questi contributi benefichi sarà destinata a istituti che si occupano di bambini privi di adeguate cure genitoriali.",
+    "agDonateImpactLine": "Il tuo sostegno può fare la differenza anche oltre la tecnologia. ❤️",
+    "agDonateVoluntary": "Tutte le donazioni sono volontarie. Le nostre app e i nostri giochi gratuiti rimangono gratuiti per tutti.",
+    "agDonateThanks": "Grazie per il tuo sostegno! ❤️",
+    "agDonateInfo": "Sostieni le nostre app e i nostri giochi gratuiti con una donazione volontaria.",
+    "agDonateOptions": "Scopri come donare",
+    "agDonateMethods": "Puoi donare tramite:"
+  },
+  "es": {
+    "navDonate": "Donar",
+    "agDonateTitle": "Apoya a Apps & Games",
+    "agDonateIntro": "¿Disfrutas de nuestras aplicaciones y juegos gratuitos? Tu apoyo voluntario nos ayuda a mejorar las aplicaciones existentes y a crear otras nuevas.",
+    "agDonateHumanTitle": "Juntos podemos marcar la diferencia",
+    "agDonateHumanText": "Una parte de las donaciones recibidas se destinará a diversas organizaciones benéficas. La mayor parte de estas aportaciones benéficas irá a instituciones que atienden a niños sin cuidados parentales adecuados.",
+    "agDonateImpactLine": "Tu apoyo puede marcar la diferencia más allá de la tecnología. ❤️",
+    "agDonateVoluntary": "Todas las donaciones son voluntarias. Nuestras aplicaciones y juegos gratuitos siguen siendo gratuitos para todos.",
+    "agDonateThanks": "¡Gracias por tu apoyo! ❤️",
+    "agDonateInfo": "Apoya nuestras aplicaciones y juegos gratuitos con una donación voluntaria.",
+    "agDonateOptions": "Ver opciones de donación",
+    "agDonateMethods": "Puedes donar mediante:"
+  },
+  "fr": {
+    "navDonate": "Don",
+    "agDonateTitle": "Soutenir Apps & Games",
+    "agDonateIntro": "Vous appréciez nos applications et jeux gratuits ? Votre soutien volontaire nous aide à améliorer les applications existantes et à en créer de nouvelles.",
+    "agDonateHumanTitle": "Ensemble, nous pouvons faire la différence",
+    "agDonateHumanText": "Une partie des dons reçus sera reversée à diverses organisations caritatives. La plus grande part des sommes reversées à des organismes caritatifs ira à des établissements qui accueillent des enfants ne bénéficiant pas d’une prise en charge parentale adéquate.",
+    "agDonateImpactLine": "Votre soutien peut faire la différence au-delà de la technologie. ❤️",
+    "agDonateVoluntary": "Tous les dons sont volontaires. Nos applications et jeux gratuits restent gratuits pour tous.",
+    "agDonateThanks": "Merci pour votre soutien ! ❤️",
+    "agDonateInfo": "Soutenez nos applications et jeux gratuits par un don volontaire.",
+    "agDonateOptions": "Voir les options de don",
+    "agDonateMethods": "Vous pouvez faire un don via :"
+  }
+};
+Object.entries(window.AG_DONATE_I18N).forEach(([language, values]) => {
+    if (window.APP_I18N[language]) Object.assign(window.APP_I18N[language], values);
+});
+
+// French portal baseline: deliberately not selectable until all shared and destination pages pass QA.
+window.APP_I18N.fr = Object.assign({
+  "pageTitle": "Apps & Games — Applications et jeux gratuits",
+  "pageDescription": "Découvrez des applications et jeux gratuits pour le Web, Windows et Android, notamment Digital Clock, des outils pratiques et des jeux de navigateur.",
+  "homeLabel": "Accueil Apps & Games",
+  "navLabel": "Navigation principale",
+  "navApps": "Applications",
+  "navGames": "Jeux",
+  "navHowTo": "Guides et conseils (EN)",
+  "heroHowTo": "💡 Guides et conseils (EN)",
+  "navInfo": "Infos",
+  "languageLabel": "Langue",
+  "selectLanguage": "Choisir la langue",
+  "themeLabel": "Changer de thème",
+  "heroSubtitle": "Applications et jeux gratuits",
+  "heroText": "Découvrez des applications pratiques et des jeux divertissants au même endroit. Utilisez-en beaucoup directement dans votre navigateur et téléchargez les versions Windows ou Android lorsqu’elles sont disponibles. Aucun compte Apps & Games n’est requis.",
+  "exploreApps": "Explorer les applications",
+  "playGames": "Jouer",
+  "speedTest": "⚡ Test de débit",
+  "appsLabel": "📱 APPLICATIONS",
+  "appsHeading": "Applications utiles",
+  "appsText": "Découvrez des applications pratiques pour le quotidien. La plupart sont disponibles sur le Web ; certains projets proposent aussi des versions Windows et Android.",
+  "gamesLabel": "🎮 JEUX",
+  "gamesHeading": "Jeux accessibles directement dans votre navigateur",
+  "gamesText": "Choisissez des jeux de réflexion ou d’arcade et jouez directement dans votre navigateur. La collection actuelle comprend Tetris, UFO Invaders: Neon Defense, Phoenix Arcade et Neon Pac-Man.",
+  "aboutLabel": "À PROPOS D’APPS & GAMES",
+  "aboutHeading": "Des applications et jeux gratuits au même endroit",
+  "aboutText1": "Apps & Games est une collection indépendante d’applications pratiques et de jeux divertissants publiée sous le nom Soldatix. Son objectif est simple : rendre les projets utiles faciles à découvrir, à comprendre et à utiliser.",
+  "aboutText2": "De nombreux projets fonctionnent directement dans un navigateur Web. Certains proposent également des versions Windows et Android à télécharger. La collection associe des applications pratiques comme Digital Clock, Date Lotto Generator, Emoji Copy & Paste et Unit Converter à des jeux de navigateur comme Tetris, UFO Invaders: Neon Defense, Phoenix Arcade et Neon Pac-Man.",
+  "aboutText3": "Chaque projet est développé comme une expérience autonome, avec des commandes claires, une mise en page adaptative et une navigation simple. De nouvelles applications, de nouveaux jeux et des améliorations peuvent être ajoutés au fil du temps, tandis que les projets existants continuent de bénéficier de corrections et d’améliorations ergonomiques.",
+  "expectHeading": "À quoi vous attendre",
+  "expect1": "Accès gratuit aux applications et jeux disponibles.",
+  "expect2": "Aucun compte Apps & Games requis pour commencer.",
+  "expect3": "Accès rapide dans le navigateur et versions téléchargeables lorsqu’elles sont disponibles.",
+  "expect4": "Des descriptions claires pour connaître chaque projet avant de l’ouvrir.",
+  "expect5": "Des améliorations continues, des corrections de compatibilité et de nouveaux projets au fil du temps.",
+  "faqHeading": "Questions fréquentes",
+  "faqQ1": "Les applications et jeux sont-ils gratuits ?",
+  "faqA1": "Oui. Les applications et jeux proposés sur Apps & Games sont gratuits. Les dons sont facultatifs et soutiennent le développement et le projet.",
+  "faqQ2": "Dois-je créer un compte ?",
+  "faqA2": "Non. Vous pouvez ouvrir les applications et jeux disponibles sans créer de compte Apps & Games.",
+  "faqQ3": "Dois-je installer quelque chose ?",
+  "faqA3": "Pas nécessairement. La plupart des projets s’utilisent directement dans un navigateur Web moderne. Certaines applications proposent aussi des téléchargements Windows ou Android facultatifs si vous préférez une version native installée.",
+  "faqQ4": "Date Lotto Generator prédit-il les numéros gagnants du loto ?",
+  "faqA4": "Non. Date Lotto Generator crée des combinaisons de numéros reproductibles à partir de la date sélectionnée et de vos paramètres. Les tirages sont aléatoires : l’application ne peut donc ni prédire les résultats ni garantir un gain.",
+  "faqQ5": "Puis-je utiliser le site sur un téléphone ou une tablette ?",
+  "faqA5": "La plupart des projets sont conçus pour les navigateurs modernes sur ordinateur et mobile. La présentation et les performances peuvent varier selon la taille de l’écran, la version du navigateur et les capacités de l’appareil.",
+  "faqQ6": "Apps & Games utilise-t-il des statistiques ou de la publicité ?",
+  "faqA6": "Le site utilise Google Analytics de manière facultative et peut afficher des bannières Adsterra après un consentement distinct. Pour plus d’informations, consultez la",
+  "privacyPolicy": "Politique de confidentialité",
+  "supportLabel": "ℹ INFOS ET SOUTIEN",
+  "supportHeading": "Soutenir le projet",
+  "supportText1": "Les applications et jeux sont gratuits, mais les dons volontaires sont les bienvenus.",
+  "supportText2": "Une partie des dons reçus sera reversée à diverses organisations caritatives. La plus grande part des sommes reversées à des organismes caritatifs ira à des établissements qui accueillent des enfants ne bénéficiant pas d’une prise en charge parentale adéquate.",
+  "donateHeading": "Vous pouvez faire un don via :",
+  "paypalHeading": "PayPal",
+  "paypalText": "Payez en toute sécurité avec PayPal ou les autres moyens de paiement proposés par PayPal Checkout.",
+  "openPayPal": "Faire un don avec PayPal ↗",
+  "stripeHeading": "Stripe",
+  "stripeText": "Payez en toute sécurité par carte ou avec les moyens de paiement disponibles via Stripe Checkout.",
+  "openStripe": "Faire un don avec Stripe ↗",
+  "cryptoHeading": "Portefeuille de cryptomonnaies",
+  "cryptoText": "Vous pouvez aussi soutenir le projet en cryptomonnaies.",
+  "copy": "Copier",
+  "copied": "Copié !",
+  "copyFailed": "Échec",
+  "learnMore": "EN SAVOIR PLUS →",
+  "infoDownload": "INFOS ET TÉLÉCHARGEMENT →",
+  "openApp": "OUVRIR L’APPLICATION →",
+  "playGame": "JOUER →",
+  "appBadge": "APP",
+  "gameBadge": "JEU",
+  "live": "DISPONIBLE",
+  "comingSoon": "BIENTÔT",
+  "contactLabel": "CONTACT",
+  "contactHeading": "Contacter Apps & Games",
+  "contactText": "Pour vos questions, commentaires, signalements de bugs ou demandes générales concernant Apps & Games, vous pouvez nous contacter par e-mail.",
+  "availableOn": "Disponible sur :",
+  "footerAbout": "À propos",
+  "footerContact": "Contact",
+  "footerSupport": "Soutien",
+  "paymentCards": "Carte de débit ou de crédit",
+  "digitalWallets": "Portefeuilles numériques",
+  "paymentAvailability": "Les moyens de paiement disponibles peuvent varier selon le pays, l’appareil et le prestataire de paiement.",
+  "agQrShow": "Afficher le code QR",
+  "agQrHide": "Masquer le code QR",
+  "agQrNetwork": "Réseau",
+  "agQrPaymentNote": "Scannez avec votre téléphone et vérifiez le destinataire du paiement avant de confirmer.",
+  "agQrCryptoNote": "Envoyez uniquement la devise indiquée via le réseau indiqué. Comparez l’adresse complète dans votre portefeuille avant l’envoi. Les transferts de cryptomonnaies sont généralement irréversibles.",
+  "agQrMemoNote": "Un tag de destination XRP et un mémo XLM ne sont pas nécessaires pour les dons vers nos portefeuilles Exodus. Les codes QR contiennent uniquement les adresses."
+}, window.AG_DONATE_I18N.fr);
+window.APP_CARD_I18N.fr = [
+  [
+    "Une horloge numérique multifonction pour le Web, Windows et Android, avec un grand affichage personnalisable et des outils utiles au quotidien.",
+    [
+      "Horloge",
+      "Application",
+      "Outils"
+    ]
+  ],
+  [
+    "Générez des combinaisons de loto reproductibles à partir d’une date choisie, avec une clé personnelle ou des formats personnalisés.",
+    [
+      "Loto",
+      "Clé personnelle",
+      "Formats personnalisés"
+    ]
+  ],
+  [
+    "Trouvez la signification des émojis par catégorie, copiez-les instantanément et collez les drapeaux dans Word sous forme de véritables images.",
+    [
+      "Émojis",
+      "Copier-coller",
+      "Symboles"
+    ]
+  ],
+  [
+    "Convertissez rapidement les unités de mesure du quotidien, techniques et numériques dans 17 catégories et 115 unités.",
+    [
+      "Convertisseur",
+      "Mesures",
+      "Outils"
+    ]
+  ],
+  [
+    "Un Tetris moderne dans le navigateur, avec une interface néon élégante, un jeu fluide et un accès immédiat.",
+    [
+      "Arcade",
+      "Réflexion",
+      "Navigateur"
+    ]
+  ],
+  [
+    "Défendez la Terre dans un combat d’arcade néon moderne avec des vagues d’ennemis, des bonus, des bunkers et un accès immédiat dans le navigateur.",
+    [
+      "Arcade",
+      "Tir",
+      "Navigateur"
+    ]
+  ],
+  [
+    "Défendez la dernière porte stellaire dans un jeu de tir d’arcade néon moderne avec des ennemis Phoenix en piqué, des bonus à collecter et un accès immédiat dans le navigateur.",
+    [
+      "Arcade",
+      "Tir",
+      "Bonus"
+    ]
+  ],
+  [
+    "Guidez Neon Pac-Man dans un labyrinthe lumineux, ramassez tous les points, utilisez les super-gommes et tentez d’entrer dans le classement local.",
+    [
+      "Arcade",
+      "Labyrinthe",
+      "Rétro"
+    ]
+  ],
+  [
+    "Jouez à un Snake moderne avec trois vies, des aliments bonus à durée limitée, des commandes au clavier et à la souris, une sauvegarde et un classement local.",
+    [
+      "Arcade",
+      "Snake",
+      "Bonus"
+    ]
+  ],
+  [
+    "Entraînez votre mémoire avec des paires thématiques dans les catégories Cerveau, Quotidien, Enfants, Animaux, Alimentation et Voyages, avec quatre niveaux de difficulté et une progression sauvegardée.",
+    [
+      "Mémoire",
+      "Réflexion",
+      "Cerveau"
+    ]
+  ],
+  [
+    "Créez vos mots croisés ou résolvez 500 grilles prêtes à l’emploi dans cinq langues et dix catégories, puis imprimez-les ou partagez-les en ligne.",
+    [
+      "Mots croisés",
+      "Réflexion",
+      "Création"
+    ]
+  ],
+  [
+    "Adoptez des habitudes récurrentes, planifiez vos tâches quotidiennes, suivez vos séries et vos progrès sur sept jours et conservez vos données localement dans le navigateur.",
+    [
+      "Habitudes",
+      "Planificateur",
+      "Productivité"
+    ]
+  ],
+  [
+    "Échecs 3D animés : six niveaux d’IA, jeu hors ligne, parties multijoueurs privées en ligne et revanches avec inversion automatique des couleurs sur Web/PWA et Windows V1.2.0.",
+    [
+      "Échecs",
+      "3D",
+      "Stratégie"
+    ]
+  ],
+  [
+    "Vérifiez le débit descendant, le débit montant et la latence de votre connexion dans votre navigateur avec le test officiel nPerf.",
+    [
+      "Débit",
+      "Internet",
+      "nPerf"
+    ]
+  ],
+  [
+    "Explorez les cartes interactives de couverture mobile 4G/5G et de débits réels dans neuf pays, propulsées par nPerf.",
+    [
+      "4G / 5G",
+      "Couverture",
+      "nPerf"
+    ]
+  ],
+  [
+    "Générez huit types de codes QR pour le Wi-Fi, les liens, le texte, les e-mails, le téléphone, les SMS, les contacts et les lieux, dans votre navigateur ou sous Windows.",
+    [
+      "Code QR",
+      "Wi-Fi",
+      "Confidentialité"
+    ]
+  ]
+];
+
+// Accessible labels for payment method groups.
+Object.assign(window.APP_I18N.en, {"agPayPalMethodsLabel":"PayPal payment methods","agStripeMethodsLabel":"Stripe payment methods"});
+Object.assign(window.APP_I18N.hr, {"agPayPalMethodsLabel":"PayPal načini plaćanja","agStripeMethodsLabel":"Stripe načini plaćanja"});
+Object.assign(window.APP_I18N.de, {"agPayPalMethodsLabel":"PayPal-Zahlungsmethoden","agStripeMethodsLabel":"Stripe-Zahlungsmethoden"});
+Object.assign(window.APP_I18N.it, {"agPayPalMethodsLabel":"Metodi di pagamento PayPal","agStripeMethodsLabel":"Metodi di pagamento Stripe"});
+Object.assign(window.APP_I18N.es, {"agPayPalMethodsLabel":"Métodos de pago de PayPal","agStripeMethodsLabel":"Métodos de pago de Stripe"});
+Object.assign(window.APP_I18N.fr, {"agPayPalMethodsLabel":"Moyens de paiement PayPal","agStripeMethodsLabel":"Moyens de paiement Stripe"});
+
+Object.assign(window.APP_I18N.en, {"navDonateAccessible":"Donate","agDonationQrPayPal":"QR code for PayPal","agDonationQrStripe":"QR code for Stripe","agDonationQrBTC":"QR code for BTC","agDonationQrETH":"QR code for ETH","agDonationQrXRP":"QR code for XRP","agDonationQrSOL":"QR code for SOL","agDonationQrDOGE":"QR code for DOGE","agDonationQrXLM":"QR code for XLM","agDonationQrLTC":"QR code for LTC","agDonationQrRVN":"QR code for RVN"});
+Object.assign(window.APP_I18N.hr, {"navDonateAccessible":"Doniraj","agDonationQrPayPal":"QR kod za PayPal","agDonationQrStripe":"QR kod za Stripe","agDonationQrBTC":"QR kod za BTC","agDonationQrETH":"QR kod za ETH","agDonationQrXRP":"QR kod za XRP","agDonationQrSOL":"QR kod za SOL","agDonationQrDOGE":"QR kod za DOGE","agDonationQrXLM":"QR kod za XLM","agDonationQrLTC":"QR kod za LTC","agDonationQrRVN":"QR kod za RVN"});
+Object.assign(window.APP_I18N.de, {"navDonateAccessible":"Spenden","agDonationQrPayPal":"QR-Code für PayPal","agDonationQrStripe":"QR-Code für Stripe","agDonationQrBTC":"QR-Code für BTC","agDonationQrETH":"QR-Code für ETH","agDonationQrXRP":"QR-Code für XRP","agDonationQrSOL":"QR-Code für SOL","agDonationQrDOGE":"QR-Code für DOGE","agDonationQrXLM":"QR-Code für XLM","agDonationQrLTC":"QR-Code für LTC","agDonationQrRVN":"QR-Code für RVN"});
+Object.assign(window.APP_I18N.it, {"navDonateAccessible":"Dona","agDonationQrPayPal":"Codice QR per PayPal","agDonationQrStripe":"Codice QR per Stripe","agDonationQrBTC":"Codice QR per BTC","agDonationQrETH":"Codice QR per ETH","agDonationQrXRP":"Codice QR per XRP","agDonationQrSOL":"Codice QR per SOL","agDonationQrDOGE":"Codice QR per DOGE","agDonationQrXLM":"Codice QR per XLM","agDonationQrLTC":"Codice QR per LTC","agDonationQrRVN":"Codice QR per RVN"});
+Object.assign(window.APP_I18N.es, {"navDonateAccessible":"Donar","agDonationQrPayPal":"Código QR para PayPal","agDonationQrStripe":"Código QR para Stripe","agDonationQrBTC":"Código QR para BTC","agDonationQrETH":"Código QR para ETH","agDonationQrXRP":"Código QR para XRP","agDonationQrSOL":"Código QR para SOL","agDonationQrDOGE":"Código QR para DOGE","agDonationQrXLM":"Código QR para XLM","agDonationQrLTC":"Código QR para LTC","agDonationQrRVN":"Código QR para RVN"});
+Object.assign(window.APP_I18N.fr, {"navDonateAccessible":"Faire un don","agDonationQrPayPal":"Code QR pour PayPal","agDonationQrStripe":"Code QR pour Stripe","agDonationQrBTC":"Code QR pour BTC","agDonationQrETH":"Code QR pour ETH","agDonationQrXRP":"Code QR pour XRP","agDonationQrSOL":"Code QR pour SOL","agDonationQrDOGE":"Code QR pour DOGE","agDonationQrXLM":"Code QR pour XLM","agDonationQrLTC":"Code QR pour LTC","agDonationQrRVN":"Code QR pour RVN"});

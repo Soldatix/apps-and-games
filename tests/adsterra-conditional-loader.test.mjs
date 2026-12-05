@@ -14,16 +14,17 @@ function queryMatches(q,w) {
  const max=q.match(/max-width:\s*(\d+)px/);
  return (!min||w>=Number(min[1]))&&(!max||w<=Number(max[1]));
 }
-function simulate(unit,width,choice="allow",ageDays=0,readyState="loading"){
+function simulate(unit,width,choice="allow",ageDays=0,readyState="loading",sharedMode="match",search=""){
  const output=[];
  const slot={hidden:true,insertBefore(){}};
  const script={dataset:{unit},parentElement:slot};
  const document={currentScript:script,readyState,createElement:()=>({}),write:code=>output.push(code)};
- const localStorage={getItem:()=>choice===null?null:JSON.stringify({
-    version:1,partnerRevision:"adsterra-2026-11",analytics:false,
-    advertising:choice==="allow",timestamp:Date.now()-ageDays*DAY})};
+ const record=choice===null?null:{version:1,partnerRevision:"adsterra-2026-11",analytics:false,advertising:choice==="allow",timestamp:Date.now()-ageDays*DAY};
+ const localStorage={getItem:()=>record?JSON.stringify(record):null};
+ const shared=sharedMode==="match"?record:sharedMode==="missing"?null:record&&{...record,timestamp:record.timestamp-1000};
+ document.cookie=shared?"ag_privacy_choices_v1="+encodeURIComponent(JSON.stringify(shared)):"";
  const matchMedia=query=>({matches:queryMatches(query,width)});
- runInNewContext(source,{document,localStorage,matchMedia,Date});
+ runInNewContext(source,{document,localStorage,matchMedia,Date,location:{search},URLSearchParams});
  return {output,hidden:slot.hidden};
 }
 const codes=(width,choice="allow",age=0)=>["desktop","mobile","sidebar"]
@@ -45,11 +46,13 @@ test("no ad requests without active advertising purpose consent",()=>{
   assert.equal(codes(w,"allow",181).length,0);
  }
  assert.equal(simulate("sidebar",1440,"allow",0,"complete").output.length,0);
+ for(const mode of ["missing","stale"])assert.equal(simulate("desktop",1440,"allow",0,"loading",mode).output.length,0);
+ assert.equal(simulate("desktop",1440,"allow",0,"loading","match","?privacy=manage&lang=fr").output.length,0);
 });
 test("original snippets and unique placement IDs remain intact",()=>{
- assert.equal((html.match(/src="adsterra-banner-loader\.js"/g)||[]).length,3);
+ assert.equal((html.match(/src="adsterra-banner-loader\.js\?v=phase156-consent"/g)||[]).length,3);
  for(const [unit,id] of [["desktop","32042360"],["mobile","32042361"],["sidebar","32042362"]]) {
-  assert.match(html,new RegExp('data-ad-placement="'+id+'"[^>]*hidden><script src="adsterra-banner-loader.js"[^>]*data-unit="'+unit+'"'));
+  assert.match(html,new RegExp('data-ad-placement="'+id+'"[^>]*hidden><script src="adsterra-banner-loader\\.js\\?v=phase156-consent"[^>]*data-unit="'+unit+'"'));
  }
  for(const snippet of codes(1440)) {
    assert.match(snippet,/format' : 'iframe'/);

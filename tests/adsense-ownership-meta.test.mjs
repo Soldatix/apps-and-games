@@ -13,7 +13,7 @@ test("AdSense ownership claim uses an inert meta tag only",()=>{
   assert.doesNotMatch(consent,/adsbygoogle|googlesyndication/);
 });
 test("privacy-message choice remains independent of AdSense verification",()=>{
- assert.match(main,/src="privacy-choice\.js"/);
+ assert.match(main,/src="privacy-choice\.js\?v=phase156-consent"/);
  assert.match(consent,/readChoice\(\) !== true/);
  assert.doesNotMatch(main,/<script[^>]+src="https:\/\/(?:pagead2|fundingchoices)/);
 });

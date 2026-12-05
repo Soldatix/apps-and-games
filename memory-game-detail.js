@@ -1,5 +1,5 @@
 (() => {
-    const SUPPORTED = ["en", "hr", "de", "it", "es"];
+    const SUPPORTED = ["en", "hr", "de", "it", "es", "fr"];
 
     function ensureStandardLanguageMenu() {
         const select = document.getElementById("languageSelect");
@@ -60,6 +60,9 @@
         }
     };
 
+    // Staged French copy; activation remains gated.
+    copy.fr = {"navApps":"Applications","navGames":"Jeux","navInfo":"Infos","home":"Accueil","privacy":"Politique de confidentialité","title":"Memory Game — Jeu de paires gratuit | Apps & Games","description":"Jouez à Memory Game, un jeu de paires multilingue gratuit pour navigateur avec six thèmes, quatre niveaux de difficulté, sauvegarde, plein écran et meilleurs scores.","badge":"JEU • MÉMOIRE • RÉFLEXION","subtitle":"Associez les paires, exercez votre mémoire et améliorez votre meilleur temps","text":"Memory Game est un jeu de paires gratuit pour navigateur avec six sections thématiques, quatre niveaux de difficulté, des commandes multilingues et la sauvegarde de la progression. Choisissez un thème, retournez deux cartes à la fois et trouvez toutes les paires avec le moins de coups et de temps possible.","primary":"Jouer à Memory Game →","back":"Retour aux jeux","about":"À PROPOS DU JEU","info":"<h2>Un défi de mémoire avec plusieurs thèmes</h2><p>Choisissez parmi les thèmes Brain, Daily, Kids, Animals, Food et Travel (cerveau, quotidien, enfants, animaux, alimentation et voyages). Chaque section utilise des symboles différents, mais le défi reste le même : mémoriser la position des cartes et découvrir les paires.</p><p>Chaque thème change l’ensemble visuel, ce qui permet de rejouer à la même difficulté avec un groupe de cartes différent plutôt que de toujours voir le même plateau.</p><h3>Niveaux de difficulté</h3><ul><li>Facile — 6 paires.</li><li>Moyen — 8 paires.</li><li>Difficile — 12 paires.</li><li>Expert — 15 paires.</li></ul><h3>Fonctionnalités du jeu</h3><ul><li>Interfaces en anglais, croate, allemand, italien et espagnol.</li><li>Compteur de coups, chronomètre et meilleur score par catégorie et difficulté.</li><li>Save &amp; Exit et Resume Saved Game (enregistrer et quitter, reprendre une partie sauvegardée).</li><li>Exit Without Save et Play Again / Restart (quitter sans enregistrer, rejouer ou redémarrer).</li><li>Plein écran dans les navigateurs compatibles.</li><li>Disposition adaptative pour ordinateur, tablette et mobile.</li><li>Dialogues accessibles au clavier et libellés de cartes accessibles.</li></ul><h3>Progression et meilleurs scores</h3><p>Le jeu comptabilise les coups et le temps écoulé. Les meilleurs résultats sont conservés séparément par thème et difficulté : améliorer une partie facile sur le thème Animaux n’écrase pas votre meilleur résultat expert sur le thème Voyages.</p><p>Vous pouvez ainsi comparer vos performances dans le temps sans compte public ni classement en ligne.</p><h3>Enregistrer une partie et reprendre plus tard</h3><p>Utilisez Save &amp; Exit lorsque vous souhaitez vous arrêter avant la fin du plateau. La partie sauvegardée peut être reprise ultérieurement sur le même appareil et navigateur. Si vous ne souhaitez pas conserver la session actuelle, Exit Without Save laisse la partie enregistrée inchangée.</p><h3>Comment jouer</h3><p>Retournez deux cartes. Si elles correspondent, elles restent visibles ; sinon, elles se retournent. Continuez jusqu’à trouver toutes les paires. Essayez de terminer avec moins de coups et un meilleur temps.</p><h3>Ordinateur, tablette et mobile</h3><p>La disposition s’adapte aux tailles d’écran et le plein écran peut offrir plus de place sur les petits écrans. Les dialogues peuvent être utilisés au clavier, et les libellés des cartes sont conçus pour rester compréhensibles avec les technologies d’assistance.</p><h3>Jouez immédiatement</h3><p>Aucun compte Apps &amp; Games ni installation distincte n’est requis. Utilisez le bouton de jeu ci-dessus pour ouvrir Memory Game dans un navigateur moderne compatible.</p><p>Pour les statistiques, la publicité et la confidentialité, consultez la <a href=\"/privacy-policy-fr\"><u>politique de confidentialité</u></a>.</p>"};
+    webCopy.fr = {"languageLabel":"Choisir la langue","webTitle":"Application Web","webOpen":"Ouvrir / installer l’application Web","webDescription":"Fonctionne directement dans les navigateurs modernes sous Windows, macOS, Android, sur iPhone/iPad et sur d’autres appareils modernes. Sur les navigateurs et appareils compatibles, le jeu peut aussi être installé comme application Web (PWA). Après le premier chargement réussi, il peut être rouvert avec ses fonctionnalités principales sans connexion Internet. La langue, le thème, la progression sauvegardée et les meilleurs scores sont conservés localement dans le navigateur. Aucun compte Apps & Games n’est requis."};
     function initialLanguage() {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (SUPPORTED.includes(saved)) return saved;
@@ -90,7 +93,11 @@
         document.getElementById("detailInfo").innerHTML = c.info;
 
         const web = webCopy[chosen];
-        if (select) select.setAttribute("aria-label", web.languageLabel);
+        if (select) {
+            select.setAttribute("aria-label", web.languageLabel);
+            const label = document.querySelector('label[for="languageSelect"]');
+            if (label) label.textContent = web.languageLabel;
+        }
         const webPlatformTitle = document.getElementById("web-platform-title");
         const webAppOpen = document.getElementById("web-app-open");
         const webAppDescription = document.getElementById("web-app-description");
@@ -104,7 +111,10 @@
         document.querySelector('[data-footer="home"]').textContent = c.home;
         document.querySelector('[data-footer="apps"]').textContent = c.navApps;
         document.querySelector('[data-footer="games"]').textContent = c.navGames;
-        document.querySelector('[data-footer="privacy"]').textContent = c.privacy;
+        const footerPrivacy = document.querySelector('[data-footer="privacy"]');
+        footerPrivacy.textContent = c.privacy;
+        if (!footerPrivacy.dataset.agOriginalPrivacy) footerPrivacy.dataset.agOriginalPrivacy = footerPrivacy.getAttribute("href");
+        footerPrivacy.href = chosen === "fr" ? "/privacy-policy-fr" : footerPrivacy.dataset.agOriginalPrivacy;
     }
 
     if (select) select.addEventListener("change", e => applyLanguage(e.target.value));

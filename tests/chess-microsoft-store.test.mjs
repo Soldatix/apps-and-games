@@ -20,17 +20,17 @@ test('chess detail links to published Microsoft Store edition alongside original
   assert.match(style, /@media \(max-width: 760px\)/);
 });
 
-test('all five languages translate the chess Store button and card text', () => {
+test('all six languages translate the chess Store button and card text', () => {
   const begin = i18n.indexOf('if (slug === "wizard-chess-3d")');
   const end = i18n.indexOf('if (slug === "tetris")', begin);
   assert.ok(begin >= 0 && end > begin);
   const chess = i18n.slice(begin, end);
-  assert.equal((chess.match(/"storeOpen":/g) || []).length, 5);
-  assert.equal((chess.match(/"storeDescription":/g) || []).length, 5);
+  assert.equal((chess.match(/"storeOpen":/g) || []).length, 6);
+  assert.equal((chess.match(/"storeDescription":/g) || []).length, 6);
   assert.match(chess, /windows-store-open/);
   assert.match(chess, /windows-store-description/);
-  for (const lang of ['en','hr','de','it','es']) {
-    assert.ok(chess.includes('"' + lang + '": {'), lang);
+  for (const lang of ['en','hr','de','it','es','fr']) {
+    assert.ok(new RegExp('(?:"' + lang + '"|\\b' + lang + ')\\s*:\\s*\\{').test(chess), lang);
   }
 });
 
@@ -61,7 +61,7 @@ test('Windows V1.2.0 store card remains correct alongside Web/PWA V1.2.0 online 
   const start=i18n.indexOf('if (slug === "wizard-chess-3d")');
   const stop=i18n.indexOf('if (slug === "tetris")',start);
   const section=i18n.slice(start,stop);
-  assert.equal((section.match(/"storeDescription":/g)||[]).length,5);
+  assert.equal((section.match(/"storeDescription":/g)||[]).length,6);
   assert.match(section,/10-znakovni/);
   assert.match(catalog,/private online multiplayer and rematches with automatic color swaps on Web\/PWA and Windows V1\.2\.0/);
   assert.match(main,/private online multiplayer and rematches with automatic color swaps on Web\/PWA and Windows V1\.2\.0/);
@@ -74,8 +74,8 @@ test('Web/PWA V1.2.0 and Microsoft Store V1.2.0 descriptions present cross-platf
   const start=i18n.indexOf('if (slug === "wizard-chess-3d")');
   const stop=i18n.indexOf('if (slug === "tetris")',start);
   const section=i18n.slice(start,stop);
-  assert.equal((section.match(/"webDescription":/g)||[]).length,5);
-  assert.equal((section.match(/"storeDescription":/g)||[]).length,5);
+  assert.equal((section.match(/"webDescription":/g)||[]).length,6);
+  assert.equal((section.match(/"storeDescription":/g)||[]).length,6);
   assert.match(section,/Web\/PWA V1\.2\.0/);
   assert.doesNotMatch(section,/Web\/PWA remains local\/offline|noch nicht in Web\/PWA/);
   assert.match(main,/private online multiplayer and rematches with automatic color swaps on Web\/PWA and Windows V1\.2\.0/);

@@ -1,5 +1,5 @@
 (() => {
-  const supported = ["en", "hr", "de", "it", "es"];
+  const supported = ["en", "hr", "de", "it", "es", "fr"];
   const saved = localStorage.getItem("appsGamesLanguage");
   const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
   let language = supported.includes(saved) ? saved : (supported.includes(browser) ? browser : "en");
@@ -75,6 +75,9 @@
     }
   };
 
+    // Staged French copy; activation remains gated.
+    common.fr = {"navApps":"Applications","navGames":"Jeux","navInfo":"Infos","home":"Accueil","privacy":"Politique de confidentialité","webTitle":"Application Web","webOpen":"Ouvrir / installer l’application Web","about":"À PROPOS DE L’APPLICATION","primary":"Ouvrir Crossword →","back":"Retour aux applications","webDescription":"Fonctionne directement dans les navigateurs modernes sous Windows, macOS, Android, sur iPhone/iPad et sur d’autres appareils modernes. Sur les navigateurs et appareils compatibles, elle peut aussi être installée comme application Web (PWA). La création de mots croisés, la progression et les préférences restent dans le navigateur ; la bibliothèque de grilles prêtes à jouer est chargée au besoin. Aucun compte Apps & Games n’est requis."};
+    copy.fr = {"title":"Crossword — Créer, résoudre et partager des mots croisés | Apps & Games","description":"Créez vos propres mots croisés, résolvez 500 grilles multilingues prêtes à jouer, imprimez en PDF et partagez vos grilles en ligne avec Apps & Games Crossword.","badge":"APP • MOTS CROISÉS • CRÉATEUR","subtitle":"Créez, résolvez, imprimez et partagez des mots croisés","text":"Apps & Games Crossword vous permet de créer une grille à partir de vos propres réponses et indices ou de résoudre des grilles issues d’une bibliothèque multilingue. Tout fonctionne directement dans votre navigateur, sans compte.","info":"<h2>Ce que fait Crossword</h2><p>Créez une grille personnalisée en saisissant les réponses et les indices. Le générateur essaie automatiquement de relier autant de mots que possible dans une grille compacte.</p><p>Vous pouvez également passer au mode Play et choisir parmi 500 grilles prêtes à jouer dans cinq langues et dix catégories.</p><h3>Principales fonctionnalités</h3><ul><li>Créateur de mots croisés personnalisés avec croisements automatiques.</li><li>500 grilles prêtes à jouer : 100 par langue prise en charge.</li><li>10 catégories : culture générale, géographie, animaux, sport, histoire, nature, cinéma et télévision, musique, automobiles et sciences.</li><li>Croate, anglais, allemand, italien et espagnol.</li><li>Indices, vérification des réponses, affichage de la solution et nouvelle partie.</li><li>Impression ou enregistrement en PDF.</li><li>Partage de grilles personnalisées par lien.</li><li>Disposition adaptative pour les navigateurs sur ordinateur, tablette et mobile.</li></ul><h3>Créez vos propres mots croisés</h3><p>Saisissez au moins trois réponses avec leurs indices, choisissez la langue de la grille et générez-la. Vous pouvez réorganiser le résultat, prévisualiser la solution, jouer à la grille générée, l’imprimer ou la partager en ligne.</p><h3>Confidentialité et disponibilité</h3><p>Aucun compte Apps &amp; Games n’est requis. La génération et la résolution s’effectuent dans le navigateur, tandis que la bibliothèque de grilles est chargée uniquement au besoin. Pour les statistiques, la publicité et les choix de confidentialité, consultez la <a href=\"/privacy-policy-fr\"><u>politique de confidentialité</u></a>.</p>"};
   function applyLanguage(nextLanguage) {
     language = supported.includes(nextLanguage) ? nextLanguage : "en";
     const c = common[language];
@@ -99,11 +102,20 @@
     document.getElementById("footerHome").textContent = c.home;
     document.getElementById("footerApps").textContent = c.navApps;
     document.getElementById("footerGames").textContent = c.navGames;
-    document.getElementById("footerPrivacy").textContent = c.privacy;
+    const footerPrivacy = document.getElementById("footerPrivacy");
+    footerPrivacy.textContent = c.privacy;
+    if (!footerPrivacy.dataset.agOriginalPrivacy) footerPrivacy.dataset.agOriginalPrivacy = footerPrivacy.getAttribute("href");
+    footerPrivacy.href = language === "fr" ? "/privacy-policy-fr" : footerPrivacy.dataset.agOriginalPrivacy;
     localStorage.setItem("appsGamesLanguage", language);
 
     const languageSelect = document.getElementById("languageSelect");
-    if (languageSelect) languageSelect.value = language;
+    if (languageSelect) {
+      languageSelect.value = language;
+      const languageLabel = ({ en: "Select language", hr: "Odaberi jezik", de: "Sprache auswählen", it: "Seleziona lingua", es: "Seleccionar idioma", fr: "Choisir la langue" })[language];
+      languageSelect.setAttribute("aria-label", languageLabel);
+      const label = document.querySelector('label[for="languageSelect"]');
+      if (label) label.textContent = languageLabel;
+    }
   }
 
   applyLanguage(language);

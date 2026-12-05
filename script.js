@@ -44,14 +44,28 @@ const mobileCoverageCardTranslations = {
             "Cobertura",
             "nPerf"
         ]
+    ],
+    fr: [
+      "Explorez les cartes interactives de couverture mobile 4G/5G et de débits réels dans neuf pays, propulsées par nPerf.",
+      [
+        "4G / 5G",
+        "Couverture",
+        "nPerf"
+      ]
     ]
 };
 
-const supportedLanguages = ["en", "hr", "de", "it", "es"];
+const supportedLanguages = ["en", "hr", "de", "it", "es", "fr"];
 const languageSelect = document.getElementById("languageSelect");
 
+// Language and theme are optional preferences, not consent storage.
+function readPortalPreference(key) { try { return localStorage.getItem(key); } catch { return null; } }
+function writePortalPreference(key, value) { try { localStorage.setItem(key, value); } catch {} }
+
 function getInitialLanguage() {
-    const savedLanguage = localStorage.getItem("appsGamesLanguage");
+    const requestedLanguage = new URLSearchParams(location.search).get("lang");
+    if (supportedLanguages.includes(requestedLanguage)) return requestedLanguage;
+    const savedLanguage = readPortalPreference("appsGamesLanguage");
     if (supportedLanguages.includes(savedLanguage)) return savedLanguage;
 
     const browserLanguage = (navigator.language || "en").slice(0, 2).toLowerCase();
@@ -90,6 +104,19 @@ const modernSnakeI18n = {
         gamesText: "Elige entre puzles y juegos arcade y empieza a jugar directamente en el navegador. La colección actual incluye Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man y Modern Snake.",
         aboutText2: "Muchos proyectos funcionan directamente en el navegador, mientras que algunas apps también están disponibles como versiones descargables para Windows y Android. La colección combina apps prácticas como Digital Clock, Date Lotto Generator, Emoji Copy & Paste y Unit Converter con juegos como Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man y Modern Snake.",
         card: ["Juega a Modern Snake con tres vidas, comida bonus temporal, controles de teclado y ratón, guardado y clasificación local.", ["Arcade", "Snake", "Bonus"]]
+    },
+    fr: {
+      "pageDescription": "Découvrez des applications et jeux de navigateur gratuits, notamment Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter, Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man et Modern Snake.",
+      "gamesText": "Choisissez des jeux de réflexion ou d’arcade et jouez directement dans votre navigateur. La collection actuelle comprend Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man et Modern Snake.",
+      "aboutText2": "De nombreux projets fonctionnent directement dans un navigateur Web. Certains proposent également des versions Windows et Android à télécharger. La collection associe des applications pratiques comme Digital Clock, Date Lotto Generator, Emoji Copy & Paste et Unit Converter à des jeux de navigateur comme Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man et Modern Snake.",
+      "card": [
+        "Jouez à un Snake moderne avec trois vies, des aliments bonus à durée limitée, des commandes au clavier et à la souris, une sauvegarde et un classement local.",
+        [
+          "Arcade",
+          "Snake",
+          "Bonus"
+        ]
+      ]
     }
 };
 
@@ -139,6 +166,19 @@ const crosswordPortalI18n = {
         appsText: "Explora aplicaciones prácticas para el uso diario. La colección actual incluye Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter y Crossword, y seguirá creciendo.",
         aboutText2: "Muchos proyectos funcionan directamente en el navegador, mientras que algunas apps también están disponibles como versiones descargables para Windows y Android. La colección combina apps prácticas como Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter y Crossword con juegos como Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man y Modern Snake.",
         card: ["Crea tus propios crucigramas o resuelve 500 crucigramas preparados en cinco idiomas y diez categorías, y después imprímelos o compártelos online.", ["Crucigrama", "Puzzle", "Creador"]]
+    },
+    fr: {
+      "pageDescription": "Découvrez des applications et jeux de navigateur gratuits, notamment Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter, Crossword, Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man et Modern Snake.",
+      "appsText": "Découvrez des applications pratiques pour le quotidien. Les projets actuels comprennent Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter et Crossword. D’autres applications sont prévues au fil du développement de la collection.",
+      "aboutText2": "De nombreux projets fonctionnent directement dans un navigateur Web. Certains proposent également des versions Windows et Android à télécharger. La collection associe des applications pratiques comme Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter et Crossword à des jeux de navigateur comme Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man et Modern Snake.",
+      "card": [
+        "Créez vos mots croisés ou résolvez 500 grilles prêtes à l’emploi dans cinq langues et dix catégories, puis imprimez-les ou partagez-les en ligne.",
+        [
+          "Mots croisés",
+          "Réflexion",
+          "Création"
+        ]
+      ]
     }
 };
 
@@ -188,6 +228,19 @@ const memoryGamePortalI18n = {
         gamesText: "Elige entre puzles y juegos arcade y empieza a jugar directamente en el navegador. La colección actual incluye Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man, Modern Snake y Memory Game.",
         aboutText2: "Muchos proyectos funcionan directamente en el navegador, mientras que algunas apps también están disponibles como versiones descargables para Windows y Android. La colección combina apps prácticas como Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter y Crossword con juegos como Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man, Modern Snake y Memory Game.",
         card: ["Entrena la memoria emparejando cartas temáticas de Cerebro, Diario, Niños, Animales, Comida y Viajes, con cuatro niveles de dificultad y progreso guardado.", ["Memoria", "Puzle", "Cerebro"]]
+    },
+    fr: {
+      "pageDescription": "Découvrez des applications et jeux de navigateur gratuits, notamment Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter, Crossword, Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man, Modern Snake et Memory Game.",
+      "gamesText": "Choisissez des jeux de réflexion ou d’arcade et jouez directement dans votre navigateur. La collection actuelle comprend Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man, Modern Snake et Memory Game.",
+      "aboutText2": "De nombreux projets fonctionnent directement dans un navigateur Web. Certains proposent également des versions Windows et Android à télécharger. La collection associe des applications pratiques comme Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter et Crossword à des jeux de navigateur comme Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man, Modern Snake et Memory Game.",
+      "card": [
+        "Entraînez votre mémoire avec des paires thématiques dans les catégories Cerveau, Quotidien, Enfants, Animaux, Alimentation et Voyages, avec quatre niveaux de difficulté et une progression sauvegardée.",
+        [
+          "Mémoire",
+          "Réflexion",
+          "Cerveau"
+        ]
+      ]
     }
 };
 
@@ -237,6 +290,19 @@ const habitTrackerPortalI18n = {
         appsText: "Explora aplicaciones prácticas para el uso diario. La colección actual incluye Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter, Crossword y Habit Tracker / Daily Planner, y seguirá creciendo.",
         aboutText2: "Muchos proyectos funcionan directamente en el navegador, mientras que algunas apps también están disponibles como versiones descargables para Windows y Android. La colección combina apps prácticas como Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter, Crossword y Habit Tracker / Daily Planner con juegos como Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man, Modern Snake y Memory Game.",
         card: ["Crea hábitos recurrentes, planifica tareas diarias, sigue rachas y progreso de siete días y conserva los datos localmente en el navegador.", ["Hábitos", "Planificador", "Productividad"]]
+    },
+    fr: {
+      "pageDescription": "Découvrez des applications et jeux de navigateur gratuits, notamment Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter, Crossword, Habit Tracker / Daily Planner, Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man, Modern Snake et Memory Game.",
+      "appsText": "Découvrez des applications pratiques pour le quotidien. Les projets actuels comprennent Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter, Crossword et Habit Tracker / Daily Planner. D’autres applications sont prévues au fil du développement de la collection.",
+      "aboutText2": "De nombreux projets fonctionnent directement dans un navigateur Web. Certains proposent également des versions Windows et Android à télécharger. La collection associe des applications pratiques comme Digital Clock, Date Lotto Generator, Emoji Copy & Paste, Unit Converter, Crossword et Habit Tracker / Daily Planner à des jeux de navigateur comme Tetris, UFO Invaders: Neon Defense, Phoenix Arcade, Neon Pac-Man, Modern Snake et Memory Game.",
+      "card": [
+        "Adoptez des habitudes récurrentes, planifiez vos tâches quotidiennes, suivez vos séries et vos progrès sur sept jours et conservez vos données localement dans le navigateur.",
+        [
+          "Habitudes",
+          "Planificateur",
+          "Productivité"
+        ]
+      ]
     }
 };
 
@@ -311,7 +377,18 @@ const wizardChessPortalI18n = {
       ]
     ],
     "extra": "Descubre Animated 3D Chess."
-  }
+  },
+    fr: {
+      "card": [
+        "Échecs 3D animés : six niveaux d’IA, jeu hors ligne, parties multijoueurs privées en ligne et revanches avec inversion automatique des couleurs sur Web/PWA et Windows V1.2.0.",
+        [
+          "Échecs",
+          "3D",
+          "Stratégie"
+        ]
+      ],
+      "extra": "Découvrez Animated 3D Chess."
+    }
 };
 supportedLanguages.forEach(language => {
     const entry = wizardChessPortalI18n[language];
@@ -326,7 +403,15 @@ const speedTestCardI18n = {
   hr: ["Provjerite brzinu preuzimanja, slanja i latenciju interneta u pregledniku uz službeni nPerf test.", ["Brzina", "Internet", "nPerf"]],
   de: ["Prüfe Download, Upload und Latenz deiner Internetverbindung direkt im Browser mit nPerf.", ["Speedtest", "Internet", "nPerf"]],
   it: ["Controlla velocità di download, upload e latenza nel browser con il test nPerf ufficiale.", ["Velocità", "Internet", "nPerf"]],
-  es: ["Comprueba velocidad de descarga, subida y latencia directamente en el navegador con nPerf.", ["Velocidad", "Internet", "nPerf"]]
+  es: ["Comprueba velocidad de descarga, subida y latencia directamente en el navegador con nPerf.", ["Velocidad", "Internet", "nPerf"]],
+    fr: [
+      "Vérifiez le débit descendant, le débit montant et la latence de votre connexion dans votre navigateur avec le test officiel nPerf.",
+      [
+        "Débit",
+        "Internet",
+        "nPerf"
+      ]
+    ]
 };
 supportedLanguages.forEach(lang => {
   if (!Array.isArray(cardTranslations[lang])) cardTranslations[lang] = [];
@@ -375,7 +460,15 @@ const qrCodeGeneratorCardI18n = {
       "Wi-Fi",
       "Privacidad"
     ]
-  ]
+  ],
+    fr: [
+      "Générez huit types de codes QR pour le Wi-Fi, les liens, le texte, les e-mails, le téléphone, les SMS, les contacts et les lieux, dans votre navigateur ou sous Windows.",
+      [
+        "Code QR",
+        "Wi-Fi",
+        "Confidentialité"
+      ]
+    ]
 };
 supportedLanguages.forEach(lang => {
     if (!Array.isArray(cardTranslations[lang])) cardTranslations[lang] = [];
@@ -403,14 +496,17 @@ function applyLanguage(language, shouldTrack = false) {
         element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
     });
 
+    document.querySelectorAll('a[href="privacy-policy.html"],a[href="/privacy-policy-fr"]').forEach(link => {
+        link.href = currentLanguage === "fr" ? "/privacy-policy-fr" : "privacy-policy.html";
+    });
     document.title = t("pageTitle");
     const descriptionMeta = document.querySelector('meta[name="description"]');
     if (descriptionMeta) descriptionMeta.setAttribute("content", t("pageDescription"));
 
     document.querySelectorAll("[data-ht-home]").forEach(link => {
-        link.href = "/how-to-tips/" + (currentLanguage === "en" ? "" : currentLanguage + "/");
+        link.href = "/how-to-tips/" + (currentLanguage === "en" || currentLanguage === "fr" ? "" : currentLanguage + "/");
     });
-    localStorage.setItem("appsGamesLanguage", currentLanguage);
+    writePortalPreference("appsGamesLanguage", currentLanguage);
     renderApps();
 
     if (shouldTrack) trackEvent("language_change", { language: currentLanguage });
@@ -419,6 +515,11 @@ function applyLanguage(language, shouldTrack = false) {
 if (languageSelect) {
     languageSelect.addEventListener("change", event => {
         applyLanguage(event.target.value, true);
+        const url = new URL(location.href);
+        if (url.searchParams.has("lang")) {
+            url.searchParams.set("lang", currentLanguage);
+            history.replaceState(history.state, "", url);
+        }
     });
 }
 
@@ -863,7 +964,13 @@ const agPhoneQrCopy = {
     hr: ["Otvori na mobitelu", "Sakrij QR", "Skenirajte kamerom mobitela za otvaranje web-verzije.", "QR kod"],
     de: ["Auf dem Handy öffnen", "QR ausblenden", "Mit der Handykamera scannen, um die Webversion zu öffnen.", "QR-Code"],
     it: ["Apri sul telefono", "Nascondi QR", "Scansiona con la fotocamera del telefono per aprire la versione web.", "Codice QR"],
-    es: ["Abrir en el móvil", "Ocultar QR", "Escanea con la cámara del móvil para abrir la versión web.", "Código QR"]
+    es: ["Abrir en el móvil", "Ocultar QR", "Escanea con la cámara del móvil para abrir la versión web.", "Código QR"],
+    fr: [
+      "Ouvrir sur le téléphone",
+      "Masquer le code QR",
+      "Scannez avec l’appareil photo de votre téléphone pour ouvrir la version Web.",
+      "Code QR"
+    ]
 };
 function agPhoneQrFor(app, language, wasOpen) {
     if (app.status !== "LIVE" || !app.platforms?.some(platform => platform.startsWith("Web"))) return null;
@@ -1002,10 +1109,10 @@ function applyTheme(theme) {
     }
 }
 
-const savedTheme = localStorage.getItem("theme");
+const savedTheme = readPortalPreference("theme");
 const htSystemTheme = window.matchMedia("(prefers-color-scheme: light)");
 function htApplySystemTheme() {
-    if (localStorage.getItem("theme") === "system") applyTheme(htSystemTheme.matches ? "light" : "dark");
+    if (readPortalPreference("theme") === "system") applyTheme(htSystemTheme.matches ? "light" : "dark");
 }
 applyTheme(savedTheme === "system" ? (htSystemTheme.matches ? "light" : "dark") : savedTheme === "light" ? "light" : "dark");
 htSystemTheme.addEventListener("change", htApplySystemTheme);
@@ -1016,7 +1123,7 @@ if (themeToggle) {
         const newTheme = currentTheme === "light" ? "dark" : "light";
 
         applyTheme(newTheme);
-        localStorage.setItem("theme", newTheme);
+        writePortalPreference("theme", newTheme);
         trackEvent("theme_change", { theme: newTheme });
     });
 }

@@ -55,7 +55,7 @@ test("existing JavaScript language enhancement stays intact while analytics requ
     assert.match(script, /function renderApps\(\)/);
     assert.match(script, /cardTranslations\[currentLanguage\]/);
     assert.match(script, /setupAppTracking\(\)/);
-    assert.match(html, /src="privacy-choice\.js"/);
+    assert.match(html, /src="privacy-choice\.js\?v=phase156-consent"/);
     assert.match(html, /href="privacy-choice\.css"/);
     assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/);
     assert.match(html, /href="privacy-policy\.html"/);
@@ -100,7 +100,7 @@ test("official Mobile Coverage catalog launch is SEO ready and has no Adsterra r
     assert.match(site, /https:\/\/ws\.nperf\.com\/partner\/js-map\?l=026f70f3-da84-43d1-bb18-716133fa9c88&locale=en/);
     assert.match(site, /id="ad-area"[^>]*hidden/);
     assert.doesNotMatch(site,/bauval\.org/,"vendor scripts are loaded only by consent-gated first-party loader");
-    assert.equal((site.match(/src="\.\/adsterra-banner-loader\.js"/g)||[]).length,2,
+    assert.equal((site.match(/src="\.\/adsterra-banner-loader\.js\?v=phase156-consent"/g)||[]).length,2,
       "two responsive first-party loaders must exist, no vendor tag in static HTML");
     const subSitemap=readFileSync(join(root, "mobile-coverage", "sitemap.xml"),"utf8");
     assert.ok(subSitemap.includes("<loc>https://mobile-coverage.appsandgames.org/</loc>"));

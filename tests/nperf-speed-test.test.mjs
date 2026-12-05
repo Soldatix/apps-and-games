@@ -16,7 +16,7 @@ test("public /speed-test/ invites a click before loading official nPerf script",
  assert.ok(page.includes('get("nperf_trial") === "run"'));
  assert.ok(page.includes('document.write('));
  assert.ok(!page.includes('\n        '+vendor+'\n'));
- assert.ok(page.includes('src="../privacy-choice.js"'));
+ assert.ok(page.includes('src="../privacy-choice.js?v=phase156-consent"'));
  assert.ok(page.includes("https://www.nperf.com/en/privacy-policy"));
  assert.equal(run.split(vendor).length-1,1,"original direct embed retains the official nPerf tag");
  assert.match(page,/<title>Internet Speed Test — Free nPerf Speed Test/);

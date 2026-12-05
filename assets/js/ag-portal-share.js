@@ -92,6 +92,24 @@ const copy = {
     "Compartir no está disponible. Puedes copiar el enlace.",
     "No se pudo crear el PNG. Descarga SVG.",
     "No se pudo imprimir. Descarga el código QR."
+  ],
+  fr: [
+    "Partager",
+    "Partager Apps & Games",
+    "Partagez des applications et jeux gratuits avec vos amis.",
+    "Lien du site",
+    "Copier le lien",
+    "Partager le lien",
+    "Télécharger le PNG",
+    "Télécharger le SVG",
+    "Imprimer le code QR",
+    "Fermer",
+    "Code QR pour Apps & Games",
+    "Lien copié.",
+    "Sélectionnez et copiez le lien manuellement.",
+    "Le partage n’est pas disponible. Vous pouvez copier le lien.",
+    "Impossible de créer le PNG. Téléchargez plutôt le SVG.",
+    "Impossible d’imprimer. Téléchargez plutôt le code QR."
   ]
 };
 const keys = ["nav","title","intro","urlLabel","copy","share","png","svg","print","close","alt","copied","manual","unavailable","pngError","printError"];

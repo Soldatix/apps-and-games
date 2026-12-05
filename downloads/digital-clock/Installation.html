@@ -27,7 +27,7 @@ html[data-platform="android"] .windows-only{display:none}
 <h1>Digital Clock — Apps &amp; Games</h1>
 <p class="windows-only">Digital Clock Windows Portable v0.3.8</p>
 <p class="android-only">Digital Clock Android 1.2</p>
-<nav><a href="#en">English</a> · <a href="#hr">Hrvatski</a> · <a href="#de">Deutsch</a> · <a href="#it">Italiano</a> · <a href="#es">Español</a></nav>
+<nav><a href="#en">English</a> · <a href="#hr">Hrvatski</a> · <a href="#de">Deutsch</a> · <a href="#it">Italiano</a> · <a href="#es">Español</a> · <a href="#fr">Français</a></nav>
 
 <!-- Made with Slint attribution for Digital Clock Windows Portable and Windows Installer. -->
 <div class="windows-only" aria-label="Made with Slint attribution for Digital Clock Windows Portable and Windows Installer" style="margin:22px 0;padding:14px 18px;border:1px solid #ddd;border-radius:12px;background:#fafafa">
@@ -136,6 +136,26 @@ html[data-platform="android"] .windows-only{display:none}
 <p class="checksum">SHA-256 del Portable ZIP: <code>19FE1C5D5E68C1648708701F8E3D95DFBF49B2F4E84716E94B413E07BBCC6893</code> · <a href="https://github.com/Soldatix/Digital-Clock-Rust/releases/download/v0.3.8/SHA256SUMS.txt">SHA256SUMS.txt en GitHub</a></p>
 </div>
 <div class="platform" id="es-android"><h3>Android 7.0+ — versión 1.2</h3><p><a class="download" href="Digital-Clock-1.2.apk" download>Descargar para Android</a></p><p>Descarga el APK, permite la instalación si se solicita, ejecuta el análisis de Play Protect y concede notificaciones/alarmas cuando corresponda.</p><p class="checksum">SHA-256: <code>A6F38DF1743C808ED64737E1CA678F667FB69EA7E0F0EA4A5950C478307410D3</code></p></div>
+</section>
+
+<section id="fr" lang="fr">
+<h2>Français</h2>
+<div class="platform" id="fr-windows-installer">
+<h3>Programme d’installation Windows et économiseur d’écran</h3>
+<p>Le programme d’installation Windows standard fournit un économiseur d’écran Windows <code>.scr</code> distinct. Son activation est facultative et désactivée par défaut ; elle ne nécessite pas d’activer l’économiseur d’écran pendant l’installation. Contrairement à l’édition Portable, le programme d’installation Windows permet de l’intégrer aux paramètres d’économiseur d’écran de Windows. L’horloge mobile réduit l’affichage statique prolongé, mais ne garantit pas la prévention du marquage OLED. Ne supprimez pas votre édition existante ni vos sauvegardes lorsque vous changez de version.</p>
+<p><a class="download" href="https://github.com/Soldatix/Digital-Clock-Rust/releases/download/v3.0.1-windows-installer/Digital-Clock-Windows-Installer-v3.0.1-x64.exe">Télécharger Windows Installer v3.0.1</a> · <a href="https://github.com/Soldatix/Digital-Clock-Rust/releases/download/v3.0.1-windows-installer/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+<p class="note">Rust Windows Installer v3.0.1 est disponible. L’ancienne édition .NET est distincte ; conservez vos sauvegardes et vos fichiers audio personnalisés.</p>
+<p class="note"><strong>Compatibilité et sécurité :</strong> testé en fonctionnement sous Windows 11. Windows 10 et l’utilisation de plusieurs profils Windows n’ont pas été testés en fonctionnement. Ce programme d’installation n’est pas signé numériquement ; vérifiez son SHA-256 avant de le lancer.</p>
+<p class="note"><strong>Windows SmartScreen :</strong> si Windows affiche « Windows protected your PC », vérifiez d’abord que vous avez téléchargé ce programme depuis le lien officiel Apps &amp; Games et comparez son SHA-256 à la <a href="https://github.com/Soldatix/Digital-Clock-Rust/releases/download/v3.0.1-windows-installer/SHA256SUMS.txt">somme de contrôle publiée</a>. Si le fichier est vérifié et que vous lui faites confiance, choisissez <strong>Informations complémentaires (More info)</strong> → <strong>Exécuter quand même (Run anyway)</strong>, si disponible et autorisé par les règles de votre appareil. Ne contournez pas les avertissements pour des fichiers non vérifiés, les détections de logiciels malveillants ou les règles de sécurité.</p>
+</div>
+<div class="platform" id="fr-windows-portable">
+<h3>Digital Clock Windows Portable — v0.3.8</h3>
+<p><a class="download" href="https://github.com/Soldatix/Digital-Clock-Rust/releases/download/v0.3.8/Digital-Clock-Windows-Portable-v0.3.8.zip">Télécharger le ZIP Windows Portable</a></p>
+<ol><li>Téléchargez le ZIP Portable depuis GitHub et extrayez <strong>tous les fichiers</strong> dans un dossier accessible en écriture.</li><li>Lancez <strong>digital-clock-rust-portable.exe</strong> depuis le dossier extrait (pas depuis le ZIP).</li><li>Conservez <strong>vcruntime140.dll</strong> à côté du fichier EXE et gardez le dossier <strong>NOTICES</strong>.</li><li>Les paramètres et sauvegardes sont enregistrés dans <strong>Data</strong> ; conservez ce dossier lors des mises à jour.</li><li><strong>Windows SmartScreen :</strong> si vous voyez <strong>Windows protected your PC</strong>, vérifiez d’abord que le ZIP provient de notre publication GitHub officielle et que son SHA-256 correspond à la valeur ci-dessous. Si le fichier est vérifié, que vous lui faites confiance et que les règles de votre appareil le permettent, choisissez <strong>Informations complémentaires (More info)</strong> → <strong>Exécuter quand même (Run anyway)</strong>. Si vous ne pouvez pas vérifier le fichier, choisissez <strong>Ne pas exécuter (Don't run)</strong>. Ne contournez pas les détections de logiciels malveillants.</li></ol>
+<p class="portable-note"><strong>Remarque :</strong> aucune installation ni WebView2 n’est nécessaire. L’économiseur d’écran intégré fonctionne dans l’application ; il ne s’agit pas d’un économiseur Windows <code>.scr</code>.</p>
+<p class="checksum">SHA-256 du ZIP Portable : <code>19FE1C5D5E68C1648708701F8E3D95DFBF49B2F4E84716E94B413E07BBCC6893</code> · <a href="https://github.com/Soldatix/Digital-Clock-Rust/releases/download/v0.3.8/SHA256SUMS.txt">SHA256SUMS.txt sur GitHub</a></p>
+</div>
+<div class="platform" id="fr-android"><h3>Android 7.0+ — version 1.2</h3><p><a class="download" href="Digital-Clock-1.2.apk" download>Télécharger pour Android</a></p><ol><li>Téléchargez l’APK et ouvrez-le depuis les téléchargements.</li><li>Si l’appareil vous le demande, autorisez l’installation depuis ce navigateur ou gestionnaire de fichiers.</li><li>Si Google Play Protect propose une analyse, effectuez-la.</li><li>Choisissez Installer ou Mettre à jour ; en cas de conflit avec une version de test, exportez d’abord les paramètres au format JSON.</li><li>Au premier lancement, autorisez les notifications et l’accès aux alarmes et rappels si ces autorisations sont demandées.</li><li>Le plein écran, le mode nuit et la luminosité sont réglables dans l’application.</li></ol><p class="checksum">SHA-256 : <code>A6F38DF1743C808ED64737E1CA678F667FB69EA7E0F0EA4A5950C478307410D3</code></p></div>
 </section>
 
 <p class="windows-only"><a href="https://github.com/Soldatix/Digital-Clock-Rust/releases/download/v0.3.8/SHA256SUMS.txt">Windows Portable SHA256SUMS.txt</a></p>

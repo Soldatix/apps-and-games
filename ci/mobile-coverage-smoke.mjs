@@ -6,15 +6,16 @@ const root="http://127.0.0.1:4173/mobile-coverage/";
 const browser=await chromium.launch({headless:true});
 try {
   const context=await browser.newContext({viewport:{width:1280,height:800}});
-  let mapCalls=0,adCalls=0;
+  let mapCalls=0,adCalls=0,privacyRequests=0;
   const local=(path)=>fileURLToPath(new URL("../"+path,import.meta.url));
+  await context.route("**/*",route=>new URL(route.request().url()).origin==="http://127.0.0.1:4173"?route.continue():route.abort());
   await context.route(/ws\.nperf\.com\/partner\/js-map/,route=>{
     mapCalls++;
     return route.fulfill({status:200,contentType:"application/javascript",
       body:"document.currentScript.insertAdjacentHTML('afterend','<iframe id=\\\"mock-nperf-map\\\" width=\\\"560\\\" height=\\\"385\\\" srcdoc=\\\"<p>nPerf test map</p>\\\"></iframe>');"});
   });
   await context.route(/bauval\.org|\.adsterra\.com|googletagmanager|google-analytics/,route=>{adCalls++;return route.abort()});
-  await context.route("https://appsandgames.org/privacy-choice.js",route=>route.fulfill({path:local("privacy-choice.js"),contentType:"application/javascript"}));
+  await context.route("https://appsandgames.org/privacy-choice.js?v=phase156-consent",route=>{privacyRequests++;return route.fulfill({path:local("privacy-choice.js"),contentType:"application/javascript"})});
   await context.route("https://appsandgames.org/privacy-choice.css",route=>route.fulfill({path:local("privacy-choice.css"),contentType:"text/css"}));
   await context.route("https://appsandgames.org/assets/js/ag-language-menu.js",route=>route.fulfill({path:local("assets/js/ag-language-menu.js"),contentType:"application/javascript"}));
   const page=await context.newPage();
@@ -22,6 +23,8 @@ try {
   page.on("pageerror",err=>errors.push(err.message));
   await page.goto(root,{waitUntil:"domcontentloaded"});
   await page.locator("#mock-nperf-map").waitFor();
+  await page.locator("#ag-privacy-choices").waitFor();
+  assert.equal(privacyRequests,1,"versioned privacy script intercepted");
   assert.equal(mapCalls,1,"vendor script requested once");
   assert.equal(adCalls,0,"no Adsterra requests without consent");
   assert.equal(await page.locator(".site-logo-image").count(),1,"portal header logo");
@@ -67,5 +70,8 @@ try {
   }
   assert.deepEqual(errors,[],"no client-side page errors");
   assert.equal(adCalls,0);
+  assert.equal(privacyRequests,2,"versioned privacy script intercepted after reload");
+  assert.equal(await page.locator("#ad-area iframe").count(),0);
+  assert.equal(await page.locator("#ad-area").isHidden(),true);
   console.log("PASS: Mobile Coverage — licensed script, 9 countries, 5-language UI, theme, mobile and zero ad requests");
 } finally {await browser.close();}
