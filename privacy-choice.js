@@ -211,7 +211,8 @@
   const localeKey = t => Object.keys(LANGS).find(key => LANGS[key] === t) || "en";
   const scopeNote = t => scopeNotes[localeKey(t)];
   const goToPortalPreferences = () => {
-    window.location.assign("https://appsandgames.org/?privacy=manage&lang=" + localeKey(language()));
+    // Coverage has origin-local preferences; preserve the portal’s own saved language.
+    window.location.assign("https://appsandgames.org/?privacy=manage");
   };
   const element = (tag, className, value) => {
     const node = document.createElement(tag);

@@ -113,10 +113,10 @@ test("Coverage footer and fresh banner open canonical portal without writing con
  const d=makeDom({},"mobile-coverage.appsandgames.org");
  assert.equal(buttons(d.banner).length,1);
  buttons(d.banner)[0].listeners.click();
- assert.equal(d.target,"https://appsandgames.org/?privacy=manage&lang=en");
+ assert.equal(d.target,"https://appsandgames.org/?privacy=manage");
  assert.equal(d.memory.has("appsGamesPrivacyConsentV1"),false);assert.equal(d.dialog,null);
  d.nodes.find(n=>n.id==="ag-privacy-choices").listeners.click();
- assert.equal(d.target,"https://appsandgames.org/?privacy=manage&lang=en");
+ assert.equal(d.target,"https://appsandgames.org/?privacy=manage");
 });
 test("newer shared denial is neutral reconfirmation, not a failed save",()=>{
  const record={version:1,partnerRevision:"adsterra-2026-11",analytics:true,advertising:true,timestamp:Date.now()-10000};
