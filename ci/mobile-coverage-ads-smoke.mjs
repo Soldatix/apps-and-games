@@ -40,7 +40,7 @@ async function visit(width,choice){
   });
   await context.route("https://appsandgames.org/privacy-choice.js?v=phase156-consent",route=>{privacyRequests++;return route.fulfill({path:local("privacy-choice.js"),contentType:"application/javascript"})});
   await context.route("https://appsandgames.org/privacy-choice.css",route=>route.fulfill({path:local("privacy-choice.css"),contentType:"text/css"}));
-  await context.route("https://appsandgames.org/assets/js/ag-language-menu.js",route=>route.fulfill({path:local("assets/js/ag-language-menu.js"),contentType:"application/javascript"}));
+  await context.route("https://appsandgames.org/assets/js/ag-language-menu.js?v=donate-fr-phase81",route=>route.fulfill({path:local("assets/js/ag-language-menu.js"),contentType:"application/javascript"}));
   await context.route(/127\.0\.0\.1:4173\/mobile-coverage\/adsterra-banner-loader\.js/,route=>{firstPartyLoader++;return route.continue()});
   const page=await context.newPage();
   const errors=[];page.on("pageerror",err=>errors.push(err.message));

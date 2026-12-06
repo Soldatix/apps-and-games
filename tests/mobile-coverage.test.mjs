@@ -9,9 +9,9 @@ test("official nPerf map tag and licensed hostname are preserved",()=>{
   assert.match(html,/rel="canonical" href="https:\/\/mobile-coverage\.appsandgames\.org\/"/);
   assert.match(html,/name="robots" content="index,follow"/);
 });
-test("nine countries, five languages, no ad vendor source in static HTML",()=>{
+test("nine countries, six languages, no ad vendor source in static HTML",()=>{
   for(const code of ["CH","HR","DE","IT","AT","FR","ES","GB","US"])assert.match(script,new RegExp("'"+code+"'"));
-  for(const lang of ["en","hr","de","it","es"])assert.match(script,new RegExp("\\b"+lang+":\\{"));
+  for(const lang of ["en","hr","de","it","es","fr"])assert.match(script,new RegExp("\\b"+lang+":\\{"));
   assert.doesNotMatch(html,/bauval\.org|data-ad-placement/);
   assert.equal((html.match(/src="\.\/adsterra-banner-loader\.js\?v=phase156-consent"/g)||[]).length,2);
   assert.match(html,/https:\/\/appsandgames\.org\/privacy-choice\.js/);

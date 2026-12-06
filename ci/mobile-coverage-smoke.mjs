@@ -17,7 +17,7 @@ try {
   await context.route(/bauval\.org|\.adsterra\.com|googletagmanager|google-analytics/,route=>{adCalls++;return route.abort()});
   await context.route("https://appsandgames.org/privacy-choice.js?v=phase156-consent",route=>{privacyRequests++;return route.fulfill({path:local("privacy-choice.js"),contentType:"application/javascript"})});
   await context.route("https://appsandgames.org/privacy-choice.css",route=>route.fulfill({path:local("privacy-choice.css"),contentType:"text/css"}));
-  await context.route("https://appsandgames.org/assets/js/ag-language-menu.js",route=>route.fulfill({path:local("assets/js/ag-language-menu.js"),contentType:"application/javascript"}));
+  await context.route("https://appsandgames.org/assets/js/ag-language-menu.js?v=donate-fr-phase81",route=>route.fulfill({path:local("assets/js/ag-language-menu.js"),contentType:"application/javascript"}));
   const page=await context.newPage();
   const errors=[];
   page.on("pageerror",err=>errors.push(err.message));
@@ -55,6 +55,15 @@ try {
   await page.reload({waitUntil:"domcontentloaded"});
   assert.equal(await page.locator("html").getAttribute("lang"),"hr");
   assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
+  assert.equal(await page.locator("#languageSelect option").count(),6);
+  assert.equal(await page.locator("#nperf-map").getAttribute("aria-label"),"Interaktivna nPerf karta pokrivenosti i brzina");
+  await page.locator("#languageSelect").selectOption("fr");
+  assert.equal(await page.locator("h1").innerText(),"Couverture des réseaux mobiles");
+  assert.equal(await page.title(),"Couverture des réseaux mobiles et cartes de débits | Apps & Games");
+  assert.equal(await page.locator("#nperf-map").getAttribute("aria-label"),"Carte interactive nPerf de couverture et de débits");
+  assert.equal(await page.locator("#ag-content-phase2").getAttribute("lang"),"fr");
+  assert.equal(await page.locator('a[data-i18n="privacy"]').first().getAttribute("href"),"https://appsandgames.org/privacy-policy-fr");
+  assert.equal(await page.evaluate(()=>localStorage.getItem("appsGamesLanguage")),"fr");
   for(const width of [375,768,1280]){
     await page.setViewportSize({width,height:820});
     const bounds=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,width:innerWidth,language:(()=>{const a=document.querySelector(".ag-language-button")||document.querySelector("#languageSelect");const r=a.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}})(),theme:(()=>{const r=document.querySelector("#themeToggle").getBoundingClientRect();return {left:r.left,right:r.right,width:r.width}})()}));
@@ -73,5 +82,5 @@ try {
   assert.equal(privacyRequests,2,"versioned privacy script intercepted after reload");
   assert.equal(await page.locator("#ad-area iframe").count(),0);
   assert.equal(await page.locator("#ad-area").isHidden(),true);
-  console.log("PASS: Mobile Coverage — licensed script, 9 countries, 5-language UI, theme, mobile and zero ad requests");
+  console.log("PASS: Mobile Coverage — licensed script, 9 countries, 6-language UI, theme, mobile and zero ad requests");
 } finally {await browser.close();}
