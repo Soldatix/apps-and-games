@@ -99,12 +99,12 @@
   };
 
   const scopeNotes = {
-    "en": "Advertising is temporarily paused on the updated Mobile Coverage page; older versions may still load ads. On the main portal, a matching local and shared choice is needed to enable optional services.",
-    "hr": "Oglasi su privremeno pauzirani na ažuriranoj stranici Mobile Coverage; starije verzije još mogu učitavati oglase. Na glavnom portalu neobavezne usluge zahtijevaju podudaran lokalni i zajednički izbor.",
-    "de": "Werbung ist auf der aktualisierten Mobile-Coverage-Seite vorübergehend pausiert; ältere Versionen können weiterhin Werbung laden. Auf dem Hauptportal ist für optionale Dienste eine übereinstimmende lokale und gemeinsame Auswahl nötig.",
-    "it": "La pubblicità è temporaneamente sospesa nella pagina Mobile Coverage aggiornata; le versioni precedenti possono ancora caricare annunci. Sul portale principale i servizi facoltativi richiedono scelte locali e condivise coincidenti.",
-    "es": "La publicidad está temporalmente suspendida en la página actualizada de Mobile Coverage; las versiones anteriores aún pueden cargar anuncios. En el portal principal, los servicios opcionales requieren que coincidan la elección local y la compartida.",
-    "fr": "La publicité est temporairement suspendue sur la page Mobile Coverage mise à jour ; les anciennes versions peuvent encore charger des annonces. Sur le portail principal, les services facultatifs nécessitent des choix local et partagé concordants."
+    "en": "Advertising is temporarily paused on the updated Mobile Coverage page and in Unit Converter v1.1.0; older or cached versions may still load ads. On the main portal, a matching local and shared choice is needed to enable optional services.",
+    "hr": "Oglasi su privremeno pauzirani na ažuriranoj stranici Mobile Coverage i u Unit Converteru v1.1.0; starije verzije ili verzije iz predmemorije još mogu učitavati oglase. Na glavnom portalu neobavezne usluge zahtijevaju podudaran lokalni i zajednički izbor.",
+    "de": "Werbung ist auf der aktualisierten Mobile-Coverage-Seite und in Unit Converter v1.1.0 vorübergehend pausiert; ältere oder zwischengespeicherte Versionen können weiterhin Werbung laden. Auf dem Hauptportal ist für optionale Dienste eine übereinstimmende lokale und gemeinsame Auswahl nötig.",
+    "it": "La pubblicità è temporaneamente sospesa nella pagina Mobile Coverage aggiornata e in Unit Converter v1.1.0; le versioni precedenti o memorizzate nella cache possono ancora caricare annunci. Sul portale principale i servizi facoltativi richiedono scelte locali e condivise coincidenti.",
+    "es": "La publicidad está temporalmente suspendida en la página actualizada de Mobile Coverage y en Unit Converter v1.1.0; las versiones anteriores o almacenadas en caché aún pueden cargar anuncios. En el portal principal, los servicios opcionales requieren que coincidan la elección local y la compartida.",
+    "fr": "La publicité est temporairement suspendue sur la page Mobile Coverage mise à jour et dans Unit Converter v1.1.0 ; les anciennes versions ou les versions mises en cache peuvent encore charger des annonces. Sur le portail principal, les services facultatifs nécessitent des choix local et partagé concordants."
   };
 
   // The paused Coverage surface links to the canonical portal, rather than writing
