@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "productId": "apps-games-template-studio",
+  "platforms": {
+    "webPwa": {
+      "version": "1.1.0",
+      "published": false,
+      "pageUrl": null
+    }
+  }
+}

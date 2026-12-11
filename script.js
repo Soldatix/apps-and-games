@@ -766,6 +766,12 @@ const apps = [
     }
 ];
 
+// Template Studio: append only; existing product indexes are unchanged.
+const templateStudioCardIndex=apps.length;
+apps.push({"category":"utility","badge":"APP","name":"Template Studio","description":"Create, edit, compare and organize text templates, prompts and revisions locally.","image":"assets/images/template-studio-cover.svg","button":"OPEN APP","url":"/template-studio/","detailsUrl":"template-studio","hasDownload":true,"platforms":["Web / PWA"],"tags":["Productivity","Offline","Privacy"],"status":"COMING_SOON","analyticsEvent":null});
+const templateStudioCardI18n={"en":["Create, edit, compare and organize text templates, prompts and revisions locally.",["Productivity","Offline","Privacy"]],"hr":["Stvarajte, uređujte, uspoređujte i organizirajte tekstualne predloške, promptove i revizije lokalno.",["Produktivnost","Offline","Privatnost"]],"de":["Textvorlagen, Prompts und Revisionen lokal erstellen, bearbeiten, vergleichen und organisieren.",["Produktivität","Offline","Datenschutz"]],"it":["Crea, modifica, confronta e organizza modelli di testo, prompt e revisioni in locale.",["Produttività","Offline","Privacy"]],"es":["Crea, edita, compara y organiza plantillas de texto, prompts y revisiones localmente.",["Productividad","Sin conexión","Privacidad"]],"fr":["Créez, modifiez, comparez et organisez localement vos modèles de texte, prompts et révisions.",["Productivité","Hors ligne","Confidentialité"]]};
+supportedLanguages.forEach(lang=>{if(!Array.isArray(cardTranslations[lang]))cardTranslations[lang]=[];cardTranslations[lang][templateStudioCardIndex]=templateStudioCardI18n[lang];});
+
 function patchModernSnakeSeo() {
     const keywordsMeta = document.querySelector('meta[name="keywords"]');
     if (keywordsMeta && !keywordsMeta.content.toLowerCase().includes("modern snake")) {
@@ -1042,7 +1048,7 @@ function renderApps() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-app-name="${app.name}"
-                    data-ga-event="${app.analyticsEvent}"
+                    ${app.analyticsEvent ? `data-ga-event="${app.analyticsEvent}"` : ""}
                 >${t(isGame ? "playGame" : "openApp")}</a>
             </div>
         `;
