@@ -1,0 +1,9 @@
+Template Studio - Apps & Games v1.1.0
+Application code and simple geometric icons/flags created for this project. No third-party runtime dependencies, web fonts, SDKs, or bundled browser/runtime. System fonts are used by the browser. Free public use of Template Studio is permitted. Voluntary support is optional. The publisher retains applicable rights in its own application code and artwork; this package does not grant an open-source license. Development/testing tools are not redistributed.
+
+--- Français ---
+Template Studio - Apps & Games v1.1.0
+Le code de l’application et les icônes et drapeaux géométriques simples ont été créés pour ce projet. Aucune dépendance tierce à l’exécution, police web, SDK, ni navigateur ou environnement d’exécution inclus. Le navigateur utilise les polices du système. L’utilisation publique de Template Studio est gratuite. Le soutien volontaire est facultatif. L’éditeur conserve les droits applicables sur son propre code et ses créations graphiques ; ce paquet n’accorde aucune licence open source. Les outils de développement et de test ne sont pas redistribués.
+
+Apps & Games logo: first-party asset copied byte-for-byte from the pinned Apps & Games portal, Git blob 7f065c34c244881c313a08b528d98dabe76ee887. The Apps & Games logo is a project-created AI-generated asset approved by the publisher for public use, subject to applicable rights.
+Logo Apps & Games : visuel généré par IA pour le projet, dont l’utilisation publique est approuvée par l’éditeur, sous réserve des droits applicables.
