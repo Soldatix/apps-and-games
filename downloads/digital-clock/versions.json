@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "productId": "apps-games-digital-clock",
+  "platforms": {
+    "webPwa": {
+      "version": "2.1.0",
+      "published": true,
+      "pageUrl": "https://digitalclock.appsandgames.org/"
+    }
+  }
+}
