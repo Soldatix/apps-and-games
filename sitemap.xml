@@ -125,7 +125,7 @@
 
     <url>
         <loc>https://appsandgames.org/how-to-tips/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-12</lastmod>
     </url>
     <url>
         <loc>https://appsandgames.org/how-to-tips/slow-internet/</loc>
@@ -181,7 +181,7 @@
     </url>
     <url>
         <loc>https://appsandgames.org/how-to-tips/hr/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-12</lastmod>
     </url>
     <url>
         <loc>https://appsandgames.org/how-to-tips/hr/slow-internet/</loc>
@@ -237,7 +237,7 @@
     </url>
     <url>
         <loc>https://appsandgames.org/how-to-tips/de/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-12</lastmod>
     </url>
     <url>
         <loc>https://appsandgames.org/how-to-tips/de/slow-internet/</loc>
@@ -293,7 +293,7 @@
     </url>
     <url>
         <loc>https://appsandgames.org/how-to-tips/it/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-12</lastmod>
     </url>
     <url>
         <loc>https://appsandgames.org/how-to-tips/it/slow-internet/</loc>
@@ -349,7 +349,7 @@
     </url>
     <url>
         <loc>https://appsandgames.org/how-to-tips/es/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-12</lastmod>
     </url>
     <url>
         <loc>https://appsandgames.org/how-to-tips/es/slow-internet/</loc>
@@ -408,5 +408,29 @@
         <lastmod>2026-12-11</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://appsandgames.org/how-to-tips/template-studio-versions/</loc>
+        <lastmod>2026-12-12</lastmod>
+    </url>
+    <url>
+        <loc>https://appsandgames.org/how-to-tips/hr/template-studio-versions/</loc>
+        <lastmod>2026-12-12</lastmod>
+    </url>
+    <url>
+        <loc>https://appsandgames.org/how-to-tips/de/template-studio-versions/</loc>
+        <lastmod>2026-12-12</lastmod>
+    </url>
+    <url>
+        <loc>https://appsandgames.org/how-to-tips/it/template-studio-versions/</loc>
+        <lastmod>2026-12-12</lastmod>
+    </url>
+    <url>
+        <loc>https://appsandgames.org/how-to-tips/es/template-studio-versions/</loc>
+        <lastmod>2026-12-12</lastmod>
+    </url>
+    <url>
+        <loc>https://appsandgames.org/how-to-tips/fr/template-studio-versions/</loc>
+        <lastmod>2026-12-12</lastmod>
     </url>
 </urlset>
