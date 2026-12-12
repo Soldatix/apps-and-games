@@ -31,3 +31,6 @@
 # QR Code Generator: keep development and QA files private.
 /qr-code-generator/tests/
 /qr-code-generator/PWA_README.md
+
+# Dedicated Template Studio Info hosting, excluded from main portal assets.
+/template-studio-info/

@@ -1,0 +1,16 @@
+{
+  "name": "template-studio-info",
+  "account_id": "eb663588bcd6cb2369830073ac5a39fa",
+  "compatibility_date": "2026-08-26",
+  "assets": {
+    "directory": "."
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "template-studio.appsandgames.org",
+      "custom_domain": true
+    }
+  ]
+}

@@ -36,3 +36,21 @@
   Access-Control-Allow-Origin: *
   Cache-Control: no-cache, no-store, must-revalidate
   X-Content-Type-Options: nosniff
+
+# Template Studio: production security and version registry.
+/template-studio/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://appsandgames.org; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+/template-studio/NOTICES.txt
+  Content-Type: text/plain; charset=utf-8
+/template-studio/sw.js
+  Cache-Control: no-cache
+/template-studio/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+/downloads/template-studio/versions.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache, no-store, must-revalidate
+  X-Content-Type-Options: nosniff
