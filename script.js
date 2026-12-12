@@ -1039,7 +1039,7 @@ function renderApps() {
                 <a
                     class="secondary-button"
                     style="width:100%; margin-bottom:10px;"
-                    href="${app.detailsUrl === "https://template-studio.appsandgames.org/" ? app.detailsUrl + "?lang=" + encodeURIComponent(currentLanguage) : app.detailsUrl}"
+                    href="${app.detailsUrl === "https://template-studio.appsandgames.org/" ? "/template-studio-info-link/" + encodeURIComponent(currentLanguage) : app.detailsUrl}"
                     aria-label="${t(app.hasDownload ? "infoDownload" : "learnMore")} ${app.name}"
                 >${t(app.hasDownload ? "infoDownload" : "learnMore")}</a>
                 <a

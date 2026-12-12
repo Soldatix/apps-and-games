@@ -11,6 +11,7 @@ const titles = {
   "https://appsandgames.org/speed-test/": "Internet Speed Test",
   "https://mobile-coverage.appsandgames.org/": "Mobile Network Coverage",
   "https://appsandgames.org/qr-code-generator/": "QR Code Generator",
+  "https://appsandgames.org/template-studio/": "Template Studio",
   "https://tetris.appsandgames.org/": "Tetris",
   "https://ufo-invaders.appsandgames.org/": "UFO Invaders: Neon Defense",
   "https://phoenix-arcade.appsandgames.org/": "Phoenix Arcade",
