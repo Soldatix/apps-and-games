@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "productId": "apps-games-memory-game",
+  "platforms": {
+    "webPwa": {
+      "version": "2026.12.12",
+      "published": true,
+      "pageUrl": "https://memory.appsandgames.org/"
+    }
+  }
+}
