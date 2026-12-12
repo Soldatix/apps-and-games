@@ -17,6 +17,10 @@ assert.ok(arrayMatch, "Cannot find the app registry in script.js");
 const apps = [...arrayMatch[1].matchAll(/\{([\s\S]*?)\n    \}/g)].map(match =>
     JSON.parse("{" + match[1].replace(/^\s*([A-Za-z]\w*):/gm, '"$1":') + "\n}")
 );
+// Template Studio is appended to the legacy registry as a JSON object.
+const studio = script.match(/^apps\.push\((\{"category":"utility","badge":"APP","name":"Template Studio"[^\n]*\})\);$/m);
+assert.ok(studio, "Missing Template Studio registry entry");
+apps.push(JSON.parse(studio[1]));
 const escapeHtml = value => String(value).replace(/&/g, "&amp;")
     .replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -45,7 +49,8 @@ test("all catalog entries are in the HTML response, without running JavaScript",
         const card = matching[0];
         assert.ok(card.includes(escapeHtml(app.description)), app.name + " description is missing");
         assert.ok(card.includes('src="' + escapeHtml(app.image) + '"'), app.name + " image is missing");
-        assert.ok(card.includes('href="' + escapeHtml(app.detailsUrl) + '"'), app.name + " detail link is missing");
+        const expectedDetail = app.name === "Template Studio" ? "/template-studio-info-link/en" : app.detailsUrl;
+        assert.ok(card.includes('href="' + escapeHtml(expectedDetail) + '"'), app.name + " detail link is missing");
         assert.ok(card.includes('href="' + escapeHtml(app.url) + '"'), app.name + " app link is missing");
     }
 });
@@ -66,8 +71,9 @@ test("detail routes are listed in the sitemap and crawling is allowed", () => {
         const externalHost = /^https:\/\//.test(app.detailsUrl);
         const location = "<loc>" + (externalHost ? escapeHtml(app.detailsUrl) : "https://appsandgames.org/" + escapeHtml(app.detailsUrl)) + "</loc>";
         if (externalHost) {
-            assert.equal(app.name, "Mobile Network Coverage");
-            const dedicated = readFileSync(join(root, "mobile-coverage", "sitemap.xml"), "utf8");
+            const folder = {"Mobile Network Coverage":"mobile-coverage","Template Studio":"template-studio-info"}[app.name];
+            assert.ok(folder, "Unknown dedicated Info hostname");
+            const dedicated = readFileSync(join(root, folder, "sitemap.xml"), "utf8");
             assert.ok(dedicated.includes(location), app.name + " URL absent from dedicated-domain sitemap");
             assert.ok(!sitemap.includes(location), "root-domain sitemap must not contain URLs for another hostname");
         } else {
