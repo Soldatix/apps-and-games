@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "productId": "apps-games-date-lotto-generator",
+  "platforms": {
+    "webPwa": {
+      "version": "1.1.0",
+      "published": true,
+      "pageUrl": "https://lotto.appsandgames.org/"
+    }
+  }
+}
