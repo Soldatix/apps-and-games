@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "productId": "apps-games-emoji-copy-paste",
+  "platforms": {
+    "webPwa": {
+      "version": "0.2.0",
+      "published": true,
+      "pageUrl": "https://emoji.appsandgames.org/"
+    }
+  }
+}
