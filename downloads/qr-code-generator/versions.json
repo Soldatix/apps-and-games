@@ -3,7 +3,7 @@
   "productId": "apps-games-qr-code-generator",
   "platforms": {
     "webPwa": {
-      "version": "1.4.0",
+      "version": "1.4.1",
       "published": true,
       "pageUrl": "https://appsandgames.org/qr-code-generator/"
     },
