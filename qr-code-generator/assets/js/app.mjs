@@ -32,6 +32,7 @@ const controls = ['download-png', 'download-svg', 'print', 'copy-qr'];
 const types = ['wifi', 'url', 'text', 'email', 'phone', 'vcard', 'sms', 'location'];
 const locales = {en:['gb','EN','English'],hr:['hr','HR','Hrvatski'],de:['de','DE','Deutsch'],it:['it','IT','Italiano'],es:['es','ES','Español'],fr:['fr','FR','Français']};
 let lang = 'en';
+const donateUrl = value => 'https://appsandgames.org/?lang=' + (['en','hr','de','it','es','fr'].includes(value) ? value : 'en') + '#donate';
 let activeType = 'wifi';
 let qr = null;
 let statusKey = '';
@@ -320,7 +321,7 @@ function setup() {
   const donate = $('donate-dialog');
   const donateLink = donate?.querySelector('.donate-link');
   if (donateLink) {
-    donateLink.href = 'https://appsandgames.org/#info';
+    donateLink.href = donateUrl(lang);
     if (!$('donate-feedback')) {
       const feedback = document.createElement('p');
       feedback.id = 'donate-feedback'; feedback.className = 'geo-feedback';
@@ -330,6 +331,7 @@ function setup() {
   }
   function openDonate(info = false) {
     if (!donate) return;
+    if (donateLink) donateLink.href = donateUrl(lang);
     fromInfo = info;
     donationOffline = false;
     if ($('donate-feedback')) $('donate-feedback').textContent = '';

@@ -1,4 +1,4 @@
-export const VERSION='1.1.0', MAX=2_000_000, MAX_BACKUP=40_000_000, MAX_DOCS=1000;
+export const VERSION='1.1.1', MAX=2_000_000, MAX_BACKUP=40_000_000, MAX_DOCS=1000;
 export const validText=s=>typeof s==='string'&&s.length<=MAX&&!s.includes('\0')&&!/[\uD800-\uDFFF]/u.test(s);
 export const normalize=s=>s.replace(/\r\n|\r/g,'\n');
 export const eol=s=>s.match(/\r\n|\r|\n/)?.[0]||'\n';

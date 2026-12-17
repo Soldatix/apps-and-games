@@ -1,10 +1,10 @@
-/* Apps & Games — QR Code Generator PWA v1.4.0.
+/* Apps & Games — QR Code Generator PWA v1.4.1.
  * Additive layer: never reads generator form fields, QR contents, network credentials
  * or contacts. Persists no user data. Only reads the current UI language. */
 import { checkPwaUpdate } from './update-check.mjs';
 import { checkWebRegistry } from './version-registry.mjs';
 const ROOT_PATH = new URL('../../', import.meta.url).pathname;
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.4.1';
 const REGISTRY_CONFIG = Object.freeze({slug:'qr-code-generator',currentVersion:APP_VERSION,pageUrl:'https://appsandgames.org/qr-code-generator/'});
 const REGISTRY_WORDS = Object.freeze({
   "en": {
@@ -102,7 +102,7 @@ const WORDS = Object.freeze({
     update:'A new version is ready. Save any QR image you need before reloading; form content is not saved.',
     reload:'Update app', offline:'Offline mode. The QR tools remain available if the initial app installation completed.',
     offlineUnready:'You are offline. Open the app online once to finish offline setup.',
-    info:'PWA v1.4.0: install from a compatible browser and use locally cached app files offline after initial loading. Clipboard, print, GPS and installing depend on browser permissions and platform support.'
+    info:'PWA v1.4.1: install from a compatible browser and use locally cached app files offline after initial loading. Clipboard, print, GPS and installing depend on browser permissions and platform support.'
   },
   hr: {
     open:'Instaliraj', title:'Instaliraj QR Code Generator', intro:'Dodaj privatni QR alat na svoj uređaj. Nakon prvog uspješnog posjeta generator radi i bez interneta.',
@@ -117,7 +117,7 @@ const WORDS = Object.freeze({
     update:'Dostupna je nova verzija. Prije osvježavanja spremi potrebne QR slike; unos u obrasce se ne sprema.',
     reload:'Ažuriraj aplikaciju', offline:'Izvanmrežni način. QR alati dostupni su ako je početna instalacija dovršena.',
     offlineUnready:'Nema interneta. Otvori aplikaciju jednom uz internet kako bi dovršio izvanmrežnu pripremu.',
-    info:'PWA v1.4.0: instaliraj iz kompatibilnog preglednika i nakon prvog učitavanja koristi lokalno predmemorirane datoteke bez interneta. Međuspremnik, ispis, GPS i instalacija ovise o dopuštenjima preglednika i platformi.'
+    info:'PWA v1.4.1: instaliraj iz kompatibilnog preglednika i nakon prvog učitavanja koristi lokalno predmemorirane datoteke bez interneta. Međuspremnik, ispis, GPS i instalacija ovise o dopuštenjima preglednika i platformi.'
   },
   de: {
     open:'Installieren', title:'QR Code Generator installieren', intro:'Füge das private QR-Tool deinem Gerät hinzu. Nach dem ersten erfolgreichen Besuch funktioniert der Generator offline.',
@@ -132,7 +132,7 @@ const WORDS = Object.freeze({
     update:'Eine neue Version ist verfügbar. Speichere benötigte QR-Bilder vor dem Neuladen; Formulareingaben werden nicht gespeichert.',
     reload:'App aktualisieren', offline:'Offline-Modus. Die QR-Funktionen bleiben nach erfolgreicher Ersteinrichtung verfügbar.',
     offlineUnready:'Keine Internetverbindung. Öffne die App einmal online, um den Offline-Modus einzurichten.',
-    info:'PWA v1.4.0: über einen kompatiblen Browser installieren und nach dem ersten Laden mit lokal zwischengespeicherten Dateien offline nutzen. Zwischenablage, Druck, GPS und Installation hängen von Berechtigungen und Plattform ab.'
+    info:'PWA v1.4.1: über einen kompatiblen Browser installieren und nach dem ersten Laden mit lokal zwischengespeicherten Dateien offline nutzen. Zwischenablage, Druck, GPS und Installation hängen von Berechtigungen und Plattform ab.'
   },
   it: {
     open:'Installa', title:'Installa QR Code Generator', intro:'Aggiungi questo strumento QR privato al dispositivo. Dopo il primo accesso riuscito, il generatore funziona offline.',
@@ -147,7 +147,7 @@ const WORDS = Object.freeze({
     update:'È disponibile una nuova versione. Salva le immagini QR necessarie prima di ricaricare; i dati del modulo non vengono salvati.',
     reload:'Aggiorna app', offline:'Modalità offline. Le funzioni QR rimangono disponibili dopo la prima configurazione.',
     offlineUnready:'Sei offline. Apri l’app una volta online per completare la configurazione offline.',
-    info:'PWA v1.4.0: installabile da browser compatibili; dopo il primo caricamento, i file dell’app sono disponibili offline. Appunti, stampa, GPS e installazione dipendono da permessi e piattaforma.'
+    info:'PWA v1.4.1: installabile da browser compatibili; dopo il primo caricamento, i file dell’app sono disponibili offline. Appunti, stampa, GPS e installazione dipendono da permessi e piattaforma.'
   },
   es: {
     open:'Instalar', title:'Instalar QR Code Generator', intro:'Añade esta herramienta QR privada a tu dispositivo. Tras la primera visita correcta, el generador funciona sin conexión.',
@@ -162,7 +162,7 @@ const WORDS = Object.freeze({
     update:'Hay una nueva versión disponible. Guarda antes las imágenes QR necesarias; los datos del formulario no se guardan.',
     reload:'Actualizar app', offline:'Modo sin conexión. Las herramientas QR siguen disponibles tras la configuración inicial.',
     offlineUnready:'No hay conexión. Abre la aplicación una vez con Internet para preparar el modo sin conexión.',
-    info:'PWA v1.4.0: instálala desde un navegador compatible y usa los archivos almacenados localmente sin conexión después de la primera carga. Portapapeles, impresión, GPS e instalación dependen de los permisos y la plataforma.'
+    info:'PWA v1.4.1: instálala desde un navegador compatible y usa los archivos almacenados localmente sin conexión después de la primera carga. Portapapeles, impresión, GPS e instalación dependen de los permisos y la plataforma.'
   },
   fr: {
     open:'Installer', title:'Installer QR Code Generator', intro:'Ajoutez cet outil QR privé à votre appareil. Après une première visite réussie, le générateur fonctionne hors ligne.',
@@ -177,7 +177,7 @@ const WORDS = Object.freeze({
     update:'Une nouvelle version est disponible. Enregistrez vos images QR avant de recharger ; les champs du formulaire ne sont pas sauvegardés.',
     reload:'Mettre à jour', offline:'Mode hors ligne. Les fonctions QR restent disponibles après la configuration initiale.',
     offlineUnready:'Vous êtes hors ligne. Ouvrez l’application une fois avec Internet pour préparer le mode hors ligne.',
-    info:'PWA v1.4.0 : installation dans un navigateur compatible et utilisation hors ligne des fichiers en cache après le premier chargement. Presse-papiers, impression, GPS et installation dépendent des autorisations et de la plateforme.'
+    info:'PWA v1.4.1 : installation dans un navigateur compatible et utilisation hors ligne des fichiers en cache après le premier chargement. Presse-papiers, impression, GPS et installation dépendent des autorisations et de la plateforme.'
   }
 });
 
