@@ -22,6 +22,11 @@
   function setLanguage(next) {
     language = SUPPORTED.includes(next) ? next : 'en';
     const t = LANG[language];
+    const donateLabels={"en":["Donate","Support Apps & Games"],"hr":["Doniraj","Podrži Apps & Games"],"de":["Spenden","Apps & Games unterstützen"],"it":["Dona","Sostieni Apps & Games"],"es":["Donar","Apoya Apps & Games"],"fr":["Faire un don","Soutenir Apps & Games"]};
+    const donate=document.getElementById("centralDonateLink");
+    donate.href="https://appsandgames.org/?lang="+language+"#donate";
+    donate.textContent=donateLabels[language][0];
+    document.getElementById("centralDonateText").textContent=donateLabels[language][1];
     document.documentElement.lang = language;
     picker.value = language;
     picker.setAttribute('aria-label',t.language);
